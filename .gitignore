@@ -1,0 +1,13 @@
+node_modules
+.next
+dist
+.env
+.env.*
+!.env.example
+test-results
+playwright-report
+.playwright-cli
+graphify-out
+.claude/settings.local.json
+CLAUDE.local.md
+docs/confluence/.last-check

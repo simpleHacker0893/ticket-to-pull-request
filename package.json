@@ -1,0 +1,28 @@
+{
+  "name": "agentic-starter",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Sample Next.js + Fastify repo wired for agentic coding with Claude Code and Kiro",
+  "workspaces": [
+    "apps/*"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "concurrently -n api,web -c blue,green \"npm run dev -w @starter/api\" \"npm run dev -w @starter/web\"",
+    "test": "npm run test -w @starter/api",
+    "typecheck": "npm run typecheck -w @starter/api && npm run typecheck -w @starter/web",
+    "build": "npm run build -w @starter/web",
+    "e2e": "playwright test -c e2e/playwright.config.ts",
+    "check": "npm run typecheck && npm run test",
+    "sync:skills": "node scripts/sync-skills.mjs",
+    "sync:confluence": "node scripts/sync-confluence.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.50.0",
+    "concurrently": "^9.1.0",
+    "turndown": "^7.2.5",
+    "turndown-plugin-gfm": "^1.0.2"
+  }
+}

@@ -11,3 +11,8 @@ graphify-out
 .claude/settings.local.json
 CLAUDE.local.md
 docs/confluence/.last-check
+# Playwright CLI output (may contain credentials)
+.playwright-cli/
+.playwright/
+*.tsbuildinfo
+__pycache__/

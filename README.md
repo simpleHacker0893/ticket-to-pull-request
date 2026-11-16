@@ -1,50 +1,169 @@
-# agentic-starter
+# agentic-starter: from Jira ticket to pull request
 
-A small, working Next.js + Fastify app that is already wired for agentic coding with Claude Code
-and Kiro. It exists to teach one loop: a ticket goes in, a reviewed pull request comes out, and a
-team of role subagents does the work under an orchestrator.
+A working starter kit for **agentic coding as a team practice**. You give it a Jira ticket; a team of
+AI role agents (product manager, architect, designer, engineers, reviewer, security) turns it into a
+reviewed pull request, with every decision written down along the way. A human approves the brief
+and merges the result.
 
-## Run it
+The code is deliberately small: a team task board (Next.js + Fastify). The point is the
+**software factory around it**: the rules, roles, workflow and guard rails that make AI-written
+code something a team can trust, review and repeat.
+
+> **Who this is for**
+> - **Product managers and leads**: see how a ticket becomes a brief, a design and a pull request,
+>   where you stay in control, and how team standards in Confluence reach the agents.
+> - **Engineers**: a copyable setup of `CLAUDE.md`, rules, skills, subagents and hooks for your own
+>   repos, and a daily workflow for shipping tickets with an agent.
+> - **Workshop facilitators**: a practice ticket (`DEMO-1`) and a five-minute demo script.
+
+## How a ticket becomes a pull request
+
+```mermaid
+flowchart LR
+  J([Jira ticket]) --> I["0 Intake<br/>branch + handoff folder"]
+  I --> B["1 Brief<br/>product-manager"]
+  B --> G{"You approve<br/>the brief?"}
+  G -->|no, correct it| B
+  G -->|yes| D["2 Design<br/>architect · UI/UX<br/>(+ AWS · data · security if needed)"]
+  D --> C["3 Build<br/>senior · backend · frontend<br/>test first"]
+  C --> R["4 Verify<br/>npm run check · code-reviewer<br/>security review if needed"]
+  R -->|must fix| C
+  R --> P(["5 Pull request<br/>+ Jira → In Review"])
+  P --> L["liaison<br/>docs impact + stakeholder draft"]
+```
+
+Every arrow is a file in `docs/handoffs/<TICKET>/` (`01-brief.md`, `02-design.md`, … `06-review.md`).
+Agents do not share a conversation; they share that folder, which reads like the ticket's comment
+thread. Open it after a run to see what was decided and why.
+
+Two ways to run it:
+
+| Path | Command | Use when |
+| --- | --- | --- |
+| **Solo** with workflow skills | `/grill-with-docs` → `/to-spec` → `/implement` → `verify-ui` | A small change you understand; you drive each step |
+| **Team** of agents | `claude --agent scrum-master`, then `Ship DEMO-1` (or `/ship-ticket DEMO-1`) | A ticket crossing web, API or infrastructure; you approve at the gates |
+| Neither | `/diagnosing-bugs`, a human driving | A production incident |
+
+Step-by-step: [docs/WORKFLOW.md](docs/WORKFLOW.md).
+
+## Quick start
 
 ```bash
 npm install
-npm run dev        # API on :3001, web on :3000
-npm run check      # typecheck + 11 API tests
-npm run build      # production build of the web app
+npm run setup      # installs Playwright CLI + Graphify, builds the code graph, reports what is missing
+claude             # trust the folder, accept the team plugins, then /mcp to sign in to Jira
+npm run check      # typecheck + API tests: run before every commit
 ```
 
-End-to-end tests need a browser once: `npx playwright install chromium`, then `npm run e2e`.
+Then try the practice ticket: `claude --agent scrum-master` and type `Ship DEMO-1`. Without Jira
+connected, agents read [docs/tickets/DEMO-1.md](docs/tickets/DEMO-1.md) instead.
 
-## What is in the box
+Full install (plugins, MCP servers, AWS, Kiro): [docs/INSTALL.md](docs/INSTALL.md), about 30 minutes.
 
-| Path | What it is | Guide |
-| --- | --- | --- |
-| `apps/api`, `apps/web`, `e2e` | The sample app: a team task board | [architecture](docs/architecture/overview.md) |
-| `CLAUDE.md` | Always-on project context, kept short | |
-| `.claude/rules/` | Rules scoped to `apps/api` and `apps/web`, plus testing rules | |
-| `.claude/skills/` | Team skills: `ship-ticket`, `sync-confluence`, `api-endpoint`, `verify-ui`, `diagrams` | |
-| `.claude/agents/` | The team: orchestrator plus eleven role subagents | [TEAM-AGENTS](docs/TEAM-AGENTS.md) |
-| `.claude/settings.json` | Team plugins, permissions and the `.env` guard hook | [INSTALL](docs/INSTALL.md) |
-| `.mcp.json` | Jira and Miro servers shared with the team | [INSTALL](docs/INSTALL.md) |
-| `.kiro/` | The same skills, steering and MCP servers for Kiro | [INSTALL-KIRO](docs/INSTALL-KIRO.md) |
-| `docs/confluence/`, `docs/DOCS.md`, `GLOSSARY.md` | Standards, branching, glossary and PRD mirrored from Confluence (sample pages until you add yours) | [CONFLUENCE](docs/CONFLUENCE.md) |
-| `docs/tickets/DEMO-1.md` | The practice ticket | [WORKFLOW](docs/WORKFLOW.md) |
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | API on :3001 and web on :3000 together |
+| `npm run check` | Typecheck + API tests |
+| `npm run e2e` | Playwright end-to-end tests (`npx playwright install chromium` once) |
+| `npm run setup` | Install and check the agent tooling; `-- --dry-run` to preview |
+| `npm run graph` | Rebuild the codebase knowledge graph in `graphify-out/` |
+| `npm run sync:confluence` | Pull standards, glossary and PRD from Confluence (`-- --status` to check freshness) |
+| `npm run sync:skills` | Regenerate the Kiro copies in `.kiro/` from `.claude/` |
 
-## Start here
+## The team of agents
 
-1. [docs/INSTALL.md](docs/INSTALL.md) — install the plugins, CLIs and MCP servers (about 20 minutes).
-2. [docs/TEAM-AGENTS.md](docs/TEAM-AGENTS.md) — how the team of subagents is built, step by step.
-3. [docs/CONFLUENCE.md](docs/CONFLUENCE.md) — connect your Confluence pages to the agents' context.
-4. [docs/WORKFLOW.md](docs/WORKFLOW.md) — ship DEMO-1, solo and then with the team.
+One orchestrator and twelve role agents in `.claude/agents/`, each a short markdown file. You are
+the **managing director**: you approve the brief and anything touching production, money or security.
+
+| Role | Agent | Produces | Runs |
+| --- | --- | --- | --- |
+| Scrum master | `scrum-master` | Sequence and status; cannot edit files | Always (orchestrator) |
+| Product manager | `product-manager` | `01-brief.md` with testable acceptance criteria | Always |
+| Solution architect | `solution-architect` | `02-design.md`, API contract, ADR if hard to reverse | Always |
+| UI/UX designer | `ui-ux-designer` | `03-ux.md`: states, copy, accessibility | UI changes |
+| AWS solutions architect | `aws-solutions-architect` | `04-infra.md` | Infra, IAM, cost changes |
+| Data engineer | `data-engineer` | `05-data.md` | Stored data or schema changes |
+| Senior engineer | `senior-engineer` | `build-plan.md`, `build-integration.md` | Multi-part builds |
+| Backend engineer | `backend-engineer` | Code in `apps/api`, test first | API changes |
+| Frontend engineer | `frontend-engineer` | Code in `apps/web`, checked in a browser | UI changes |
+| DevOps engineer | `devops-engineer` | CI/CD and infrastructure code | When `04-infra.md` asks |
+| Security engineer | `aws-security-engineer` | `security-design.md`, `security-review.md`; can **block** | Auth, IAM, secrets, personal data |
+| Code reviewer | `code-reviewer` | `06-review.md` | Always, before the PR |
+| Liaison | `liaison` | `docs-impact.md`, `stakeholder-update.md` | Stale docs, and after the PR |
+
+Each agent has a `description` (when to call it), tool limits (the PM and designer cannot run
+commands; the scrum master cannot edit files) and preloaded skills. How to build and tune your own:
+[docs/TEAM-AGENTS.md](docs/TEAM-AGENTS.md).
+
+## How the factory is layered
+
+| Layer | Where | Loaded | Job |
+| --- | --- | --- | --- |
+| Project context | `CLAUDE.md` | Every session | Layout, commands, conventions. Kept short on purpose |
+| Rules | `.claude/rules/*.md` | Every session, or by path | Short forms of the team standards, branching and testing rules |
+| Full standards | `docs/confluence/*.md` | On demand | Mirrored from Confluence, read-only; the reasoning and edge cases |
+| Skills | `.claude/skills/*/SKILL.md` | When relevant | Procedures: `ship-ticket`, `api-endpoint`, `verify-ui`, `diagrams`, `sync-confluence`, plus bundled `graphify`, `playwright-cli`, `ui-ux-pro-max` |
+| Agents | `.claude/agents/*.md` | When delegated to | Roles with their own prompt and tool limits |
+| Hooks | `.claude/settings.json`, `.claude/hooks/` | Always, enforced | What must *never* happen (editing `.env`) and what should *always* happen (query the code graph first) |
+| Connectors | `.mcp.json`, plugins | On sign-in | Jira, Confluence, Miro, Slack, Figma, optional AWS |
+| Kiro mirror | `.kiro/` | In Kiro | Generated by `npm run sync:skills`; do not edit |
+
+A rule *asks*; a hook *enforces*. If something must never happen, it belongs in a hook or IAM, not
+in a prompt.
+
+## Edge cases and how the kit handles them
+
+| Situation | What happens |
+| --- | --- |
+| The brief is wrong | The workflow stops after `01-brief.md` for your approval. Correct it there: it is the cheapest point to change direction |
+| Requirements are vague | Use `/grill-with-docs` first; the PM agent lists open questions rather than guessing |
+| Two design agents disagree | The orchestrator must bring the conflict to you, not pick silently |
+| Jira, Figma or Miro is not connected | Agents say so and work from `docs/tickets/` and the code; they must not invent a design they never saw |
+| Confluence mirror is stale | `ship-ticket` checks `sync:confluence -- --status` first and asks the liaison to sync before design |
+| Ticket touches auth, secrets, IAM or personal data | The security engineer reviews design and diff; a **BLOCKED** verdict stops the PR until you decide |
+| A test is inconvenient | Rules forbid deleting or weakening tests; a bug fix starts with a failing test that reproduces it |
+| Agent tries to read or edit `.env` | Denied by permissions and blocked by the `protect-env` hook |
+| Rules seem ignored inside a subagent | Path-scoped rules may not auto-load in subagents, so engineer agents are told to read `.claude/rules/` first |
+| Runs feel slow or expensive | The orchestrator skips roles a ticket does not need; each subagent is its own context and token bill |
+| Same tool appears twice | You have a claude.ai connector *and* a plugin or `.mcp.json` server for one system; keep one ([INSTALL §6](docs/INSTALL.md#6-mcp-servers-and-connectors)) |
+| Graphify not installed | Its hooks print errors but do not block; run `npm run setup` |
+| Production incident | Do not use the team workflow; a human drives with `/diagnosing-bugs` |
+
+## Team standards the agents follow
+
+From [docs/DOCS.md](docs/DOCS.md), mirrored from Confluence:
+
+- **Branches**: `feature/KEY-123-short-name` or `fix/KEY-123-…`; never push to `main`; squash-merge
+  with green CI. Commit messages start with the Jira key.
+- **Code**: TypeScript strict, no `any`, explicit return types on exports, API errors as
+  `{ "error": "message" }`.
+- **Tests**: red, green, refactor, through the public interface. "Done" means `npm run check`
+  passes and UI changes were seen in a real browser.
+- **Review**: under 200 changed lines, one reviewer; 200 or more, two, one from another squad.
+- **Decisions** that are costly to reverse get an ADR in `docs/adr/`.
+- Use the terms in [GLOSSARY.md](GLOSSARY.md).
+
+## Documentation map
+
+| Read | To |
+| --- | --- |
+| [docs/INSTALL.md](docs/INSTALL.md) | Install plugins, CLIs and MCP servers, then verify |
+| [docs/WORKFLOW.md](docs/WORKFLOW.md) | Ship DEMO-1 solo, then with the team |
+| [docs/TEAM-AGENTS.md](docs/TEAM-AGENTS.md) | Build and tune the team of agents step by step |
+| [docs/CONFLUENCE.md](docs/CONFLUENCE.md) | Connect Confluence standards and PRD to the agents |
+| [docs/architecture/overview.md](docs/architecture/overview.md) | How the app and the agent team fit together |
+| [docs/INSTALL-KIRO.md](docs/INSTALL-KIRO.md) | Use the same skills and steering in Kiro |
+| [THIRD-PARTY.md](THIRD-PARTY.md) | Bundled skills, sources and licences |
 
 ## What has and has not been tested
 
-Tested when this kit was built (13 Nov 2026, Node 22, Next.js 15.5, Fastify 5.12): install,
-`npm run check`, `npm run build`, the dev servers through the `/api` rewrite, the `.env` hook
-script, the Kiro sync script, and the Confluence sync script against sample pages and a mock
-Confluence server (fetch, auth header, change detection, error reporting).
+**Tested** (13 Nov 2026, Node 22): install, `npm run check`, `npm run build`, the dev servers through
+the `/api` rewrite, the `.env` hook, the Kiro sync, and the Confluence sync against sample pages and
+a mock server.
+**Re-run on Windows 11** (16 Nov 2026, Node 24): `npm install`, `npm run check` (11 tests),
+`npm run setup`, Graphify install, `graphify update` and `query`, the UI UX Pro Max and Playwright CLI
+skill installers, `npm run sync:skills` (fixed a Windows path bug), and `sync:confluence --fixtures`.
 
-Not tested, because they need your accounts and machines: the Confluence sync against your real
-site, the scheduled sync workflow, the Playwright browser run, plugin
-installs, MCP sign-in for Jira, Miro, Slack, Figma and AWS, and the subagents running a real ticket.
-Do a dry run before teaching from it.
+**Not tested**, because they need your accounts: Confluence sync against a real site, the scheduled
+sync workflow, plugin installs (Matt Pocock, Ponytail, Slack, Figma), MCP sign-in, and the agent team
+running a real Jira ticket end to end. Do a dry run with DEMO-1 before teaching from it.

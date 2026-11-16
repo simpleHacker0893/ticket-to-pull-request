@@ -6,7 +6,7 @@ read the real thing alongside each step.
 
 ## The story
 
-Our team has eleven roles. Each owns a different kind of decision, and good work moves between them
+Our team has twelve roles. Each owns a different kind of decision, and good work moves between them
 as written handoffs, not hallway conversations. The agent team copies that shape exactly.
 
 | Person on the team | Agent | Owns | Writes | Main tools |
@@ -15,9 +15,10 @@ as written handoffs, not hallway conversations. The agent team copies that shape
 | Scrum master | `scrum-master` (orchestrator) | Sequence, delegation, status | Nothing; cannot edit files | Subagents, Jira |
 | Principal product manager, team lead | `product-manager` | Why, scope, acceptance criteria | `01-brief.md` | Jira, Miro |
 | Architect | `solution-architect` | Module boundaries, API contract, ADRs | `02-design.md` | Mermaid |
-| UX designer | `ux-designer` | Flows, states, copy, accessibility | `03-ux.md` | Figma |
+| UI/UX designer | `ui-ux-designer` | Flows, states, copy, accessibility | `03-ux.md` | Figma |
 | AWS solutions architect | `aws-solutions-architect` | Cloud design, IAM, cost | `04-infra.md` | AWS MCP, Mermaid |
 | Data engineer | `data-engineer` | Data model, migrations, contracts | `05-data.md` | Mermaid ERD |
+| Senior engineer (build lead) | `senior-engineer` | Slicing the build, the hardest slice, integration | `build-plan.md`, `build-integration.md` | `api-endpoint` skill |
 | Backend engineer | `backend-engineer` | `apps/api` | Code + `build-backend.md` | `api-endpoint` skill |
 | Frontend engineer | `frontend-engineer` | `apps/web`, `e2e` | Code + `build-frontend.md` | `verify-ui` skill, Playwright CLI |
 | DevOps engineer | `devops-engineer` | CI/CD, infrastructure code | Code + `build-devops.md` | GitHub Actions |
@@ -77,7 +78,7 @@ with frontmatter:
 
 ```yaml
 disallowedTools: Edit          # solution-architect: writes documents, never edits code
-disallowedTools: Edit, Bash    # product-manager and ux-designer: think and write, never run
+disallowedTools: Edit, Bash    # product-manager and ui-ux-designer: think and write, never run
 disallowedTools: Write, Edit   # scrum-master: coordinates, cannot change any file
 ```
 
@@ -101,7 +102,7 @@ skills:
 The full skill text is placed in that agent's context at launch. Use this for the one or two
 procedures a role follows every time, and leave the rest to load on demand.
 
-In this repo: `backend-engineer` preloads `api-endpoint`, `frontend-engineer` preloads `verify-ui`,
+In this repo: `backend-engineer` and `senior-engineer` preload `api-endpoint`, `frontend-engineer` preloads `verify-ui`,
 both architects preload `diagrams`, `liaison` preloads `sync-confluence`, and `scrum-master` preloads
 `ship-ticket`.
 
@@ -110,8 +111,8 @@ both architects preload `diagrams`, `liaison` preloads `sync-confluence`, and `s
 | Role | Connect | How |
 | --- | --- | --- |
 | product-manager, scrum-master | Jira | `.mcp.json` already lists Atlassian; run `/mcp` and sign in |
-| product-manager, ux-designer | Miro | `.mcp.json` already lists Miro; paste the board URL in the ticket |
-| ux-designer, frontend-engineer | Figma | `figma@claude-plugins-official`; paste the frame URL in the ticket |
+| product-manager, ui-ux-designer | Miro | `.mcp.json` already lists Miro; paste the board URL in the ticket |
+| ui-ux-designer, frontend-engineer | Figma | `figma@claude-plugins-official`; paste the frame URL in the ticket |
 | both architects, data-engineer | Mermaid | Nothing to install: it is text in markdown |
 | any role, for loose sketches | Excalidraw | Optional MCP server; see [INSTALL](INSTALL.md) |
 | aws-solutions-architect | AWS | AWS MCP Server with **read-only** credentials |
@@ -175,10 +176,11 @@ Run DEMO-1 (filter tasks by priority). What you should see:
 2. **Brief.** `product-manager` writes `01-brief.md`. The orchestrator stops and shows it to you.
    Approve it, or correct it now while it is cheap.
 3. **Design.** `solution-architect` fixes the contract (`GET /tasks?priority=high`, 400 on an unknown
-   value) with a sequence diagram. `ux-designer` specifies the control, its states and its label.
+   value) with a sequence diagram. `ui-ux-designer` specifies the control, its states and its label.
    The AWS and data roles are skipped: nothing in their area changes.
-4. **Build.** `backend-engineer` adds failing tests, then the query filter. `frontend-engineer` adds
-   the control, checks it in a browser, and adds a Playwright spec. They run at the same time.
+4. **Build.** `senior-engineer` writes a short `build-plan.md`. `backend-engineer` adds failing tests,
+   then the query filter. `frontend-engineer` adds the control, checks it in a browser, and adds a
+   Playwright spec. They run at the same time, and the senior engineer integrates the two.
 5. **Review.** `code-reviewer` checks the diff against the brief. Any "must fix" goes back to the
    owner of that code. The security engineer is skipped for DEMO-1; on a ticket that touches auth,
    IAM, secrets or personal data it reviews the design and the diff, and a BLOCKED verdict stops the

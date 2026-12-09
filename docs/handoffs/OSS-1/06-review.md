@@ -235,3 +235,7 @@ CHANGES REQUESTED
 - The earlier should-fix and note items 10-14 still stand as PR-description and maintainer actions.
 
 CHANGES REQUESTED
+
+### Coordinator follow-up
+
+The re-review must-fix (`pages: read` for the build job) was applied in "OSS-1 grant pages read to the Pages build job". It can only be proven by the first Pages run on `main` after merge.

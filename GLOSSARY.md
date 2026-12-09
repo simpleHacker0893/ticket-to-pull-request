@@ -2,9 +2,8 @@
 
 The shared language for people and agents. Use these words in code, tests, tickets and handoffs.
 
-## From Confluence
-Mirrored from the team glossary (v5). Do not edit here: change the Confluence page, then run
-`/sync-confluence`. Full page: [docs/confluence/glossary.md](docs/confluence/glossary.md).
+## Accepted terms
+The repo's own glossary, owned here. Change it by pull request.
 
 | Term | Meaning |
 | --- | --- |
@@ -14,9 +13,9 @@ Mirrored from the team glossary (v5). Do not edit here: change the Confluence pa
 | Handoff | A file one role writes for the next role to read. |
 | Slice | The thinnest change that delivers value end to end. |
 
-## Proposed in this repo (not yet in Confluence)
-Terms coined during work go here. The liaison agent lists them for the team to accept and add to
-the Confluence glossary; once they appear upstream, the next sync moves them into the table above.
+## Proposed in this repo
+Terms coined during work go here. The liaison agent lists them for the team to accept; once accepted
+in a pull request, they move into the table above.
 
 | Term | Meaning | Proposed in |
 | --- | --- | --- |

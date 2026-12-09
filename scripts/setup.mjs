@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// One-command local setup for the agentic starter kit. Safe to re-run.
+// One-command local setup for ticket-to-pull-request. Safe to re-run.
 //   npm run setup               install what is missing, build the code graph, report
 //   npm run setup -- --dry-run  only report what it would do
 // It never installs Claude Code plugins or signs in to MCP servers: those happen inside
@@ -50,10 +50,10 @@ ensure("gh", "gh", null, "Optional: GitHub CLI for opening pull requests. https:
 
 // 2. Tools the kit installs.
 ensure("playwright-cli", "playwright-cli", "npm install -g @playwright/cli@latest", "See docs/INSTALL.md step 4.");
-ensure("graphify", "graphify", pyInstaller, "See docs/INSTALL.md step 8.");
+ensure("graphify", "graphify", pyInstaller, "See docs/INSTALL.md step 7.");
 
 // 3. Skills that ship in the repo.
-for (const skill of ["ship-ticket", "sync-confluence", "api-endpoint", "verify-ui", "diagrams", "graphify", "playwright-cli", "ui-ux-pro-max"]) {
+for (const skill of ["ship-ticket", "api-endpoint", "verify-ui", "diagrams", "graphify", "playwright-cli", "ui-ux-pro-max"]) {
   const found = existsSync(join(root, ".claude", "skills", skill, "SKILL.md"));
   report(found ? "ok" : "missing", `skill ${skill}`, found ? "" : `.claude/skills/${skill}/SKILL.md not found`);
 }
@@ -68,7 +68,7 @@ else {
 
 // 5. Report.
 const mark = { ok: "ok     ", would: "would  ", missing: "MISSING" };
-console.log(`\nagentic-starter setup${dryRun ? " (dry run)" : ""}\n`);
+console.log(`\nticket-to-pull-request setup${dryRun ? " (dry run)" : ""}\n`);
 for (const { status, name, detail } of results) console.log(`  ${mark[status]}  ${name.padEnd(22)} ${detail}`);
 console.log(`
 Still to do inside Claude Code (this script cannot):

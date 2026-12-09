@@ -1,4 +1,4 @@
-<!-- Distilled from docs/confluence/branching-strategy.md (v3). Refresh with /sync-confluence. -->
+<!-- The repo's own branching rules. Change them by pull request. -->
 # Branching (short form)
 
 - `main` is protected and always deployable. Never push to it; open a pull request.

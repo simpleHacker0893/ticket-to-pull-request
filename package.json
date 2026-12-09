@@ -1,8 +1,17 @@
 {
-  "name": "agentic-starter",
+  "name": "ticket-to-pull-request",
   "private": true,
   "version": "0.1.0",
   "description": "Sample Next.js + Fastify repo wired for agentic coding with Claude Code and Kiro",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/simpleHacker0893/ticket-to-pull-request.git"
+  },
+  "homepage": "https://simplehacker0893.github.io/ticket-to-pull-request/",
+  "bugs": {
+    "url": "https://github.com/simpleHacker0893/ticket-to-pull-request/issues"
+  },
   "workspaces": [
     "apps/*"
   ],
@@ -18,13 +27,10 @@
     "check": "npm run typecheck && npm run test",
     "setup": "node scripts/setup.mjs",
     "graph": "graphify update .",
-    "sync:skills": "node scripts/sync-skills.mjs",
-    "sync:confluence": "node scripts/sync-confluence.mjs"
+    "sync:skills": "node scripts/sync-skills.mjs"
   },
   "devDependencies": {
     "@playwright/test": "^1.50.0",
-    "concurrently": "^9.1.0",
-    "turndown": "^7.2.5",
-    "turndown-plugin-gfm": "^1.0.2"
+    "concurrently": "^9.1.0"
   }
 }

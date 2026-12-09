@@ -5,9 +5,14 @@ before it was committed. Update a bundled skill with its own installer, review t
 pull request; do not hand-edit the copies. `.kiro/skills/` is generated from `.claude/skills/` by
 `npm run sync:skills`.
 
+The bundled skills keep their own licenses: Apache-2.0 for Graphify and Playwright CLI, MIT for
+UI UX Pro Max. Each skill folder carries its upstream `LICENSE`, and a `NOTICE` where the upstream
+has one (Graphify also keeps the `LICENSE-MIT` its `NOTICE` refers to). The rest of this repo is
+MIT licensed: see [`LICENSE`](LICENSE).
+
 ## Bundled in this repo
 
-| Skill | Path | Version | Installed with | Source | Licence |
+| Skill | Path | Version | Installed with | Source | License |
 | --- | --- | --- | --- | --- | --- |
 | Graphify | `.claude/skills/graphify/` | 0.9.111 | `graphify install --platform claude`, copied into the repo; hooks and the `CLAUDE.md` section from `graphify claude install` | https://github.com/Graphify-Labs/graphify | Apache-2.0 |
 | Playwright CLI | `.claude/skills/playwright-cli/` | 0.1.24 | `playwright-cli install --skills` | https://github.com/microsoft/playwright-cli | Apache-2.0 |

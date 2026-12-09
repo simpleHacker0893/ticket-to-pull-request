@@ -7,6 +7,10 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Security
+
+- Upgrade `vitest` 3 to 5 and Next.js 15 to 16 (React 19.3) to clear the `npm audit` findings in `vitest`, `tinypool`, `@vitest/mocker`, `postcss` and `next` (#33).
+
 ## [0.1.0] - 2026-12-09
 
 First public release.

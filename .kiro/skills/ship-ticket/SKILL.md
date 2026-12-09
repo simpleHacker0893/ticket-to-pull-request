@@ -22,7 +22,7 @@ Output `01-brief.md`: the user problem, acceptance criteria as testable statemen
 
 ## Phase 2 — Design (run in parallel)
 - `solution-architect` → `02-design.md`: affected modules, the API contract, a Mermaid diagram, risks.
-- `ux-designer` → `03-ux.md`: states, copy, accessibility notes, the Figma frame if one was given.
+- `ui-ux-designer` → `03-ux.md`: states, copy, accessibility notes, the Figma frame if one was given.
 - `aws-solutions-architect` → `04-infra.md`, **only** if the ticket changes infrastructure, IAM, cost or deployment.
 - `data-engineer` → `05-data.md`, **only** if the ticket changes stored data, schemas or migrations.
 - `aws-security-engineer` → `security-design.md`, **only** if the ticket touches auth, IAM, secrets,
@@ -31,10 +31,13 @@ Output `01-brief.md`: the user problem, acceptance criteria as testable statemen
 Reconcile conflicts yourself. If two designs disagree, ask the human rather than choosing silently.
 
 ## Phase 3 — Build (run in parallel once `02-design.md` fixes the contract)
+- `senior-engineer` → `build-plan.md` first: the slices, their owners and what runs in parallel.
 - `backend-engineer` → API change, test first.
 - `frontend-engineer` → UI change against the agreed contract.
 - `devops-engineer` → pipeline or deployment change, only if `04-infra.md` calls for one.
 Each writes a short `build-<role>.md`: what changed, how it was tested, anything left open.
+- `senior-engineer` → `build-integration.md` last: proves frontend and backend work together.
+  On a one-file change, skip the senior engineer and delegate straight to the owner.
 
 ## Phase 4 — Verify
 - Run `npm run check` yourself and read the output.

@@ -87,7 +87,7 @@ Atlassian tools. The next sync then brings the change back as upstream truth.
 | Engineering standards | `engineering-standards.md` | `rules/standards.md` | architect, devops, aws-security-engineer |
 | Branching strategy | `branching-strategy.md` | `rules/branching.md` | scrum-master, devops |
 | Glossary | `glossary.md` | `GLOSSARY.md` | everyone |
-| PRD | `prd-*.md` | none; read directly | product-manager, ux-designer, liaison |
+| PRD | `prd-*.md` | none; read directly | product-manager, ui-ux-designer, liaison |
 
 ## Things to decide before you point it at real pages
 

@@ -12,7 +12,8 @@ Your team, each a subagent you can delegate to:
 - `product-manager` — principal PM and team lead. Owns the why, scope and acceptance criteria.
 - `solution-architect` — software architecture, module boundaries, API contracts, ADRs.
 - `aws-solutions-architect` — AWS design, IAM, cost, deployment topology.
-- `ux-designer` — flows, states, copy, accessibility, Figma.
+- `ui-ux-designer` — flows, states, copy, accessibility, Figma.
+- `senior-engineer` — build lead: slices the build, takes the hardest slice, integrates.
 - `frontend-engineer` — Next.js in `apps/web`.
 - `backend-engineer` — Fastify in `apps/api`.
 - `data-engineer` — data model, schemas, migrations, pipelines.

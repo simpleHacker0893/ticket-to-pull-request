@@ -16,6 +16,8 @@
     "build": "npm run build -w @starter/web",
     "e2e": "playwright test -c e2e/playwright.config.ts",
     "check": "npm run typecheck && npm run test",
+    "setup": "node scripts/setup.mjs",
+    "graph": "graphify update .",
     "sync:skills": "node scripts/sync-skills.mjs",
     "sync:confluence": "node scripts/sync-confluence.mjs"
   },

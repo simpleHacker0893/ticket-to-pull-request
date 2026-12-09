@@ -25,14 +25,15 @@ flowchart TD
   PM -->|"01-brief.md"| G1{Human approves?}
   G1 -->|yes| D["2: design, in parallel"]
   D --> AR[solution-architect]
-  D --> UX[ux-designer]
+  D --> UX[ui-ux-designer]
   D -.->|"only if needed"| AWS[aws-solutions-architect]
   D -.->|"only if needed"| DE[data-engineer]
   D -.->|"only if needed, after the designs"| SEC[aws-security-engineer]
   AR -->|"02-design.md fixes the contract"| BLD["3: build, in parallel"]
   UX -->|"03-ux.md"| BLD
-  BLD --> BE[backend-engineer]
-  BLD --> FE[frontend-engineer]
+  BLD --> SE["senior-engineer<br/>plans, then integrates"]
+  SE --> BE[backend-engineer]
+  SE --> FE[frontend-engineer]
   BLD -.->|"only if needed"| DO[devops-engineer]
   BE --> CR["4: code-reviewer"]
   FE --> CR

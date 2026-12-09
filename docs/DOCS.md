@@ -11,6 +11,6 @@ standards, glossary and PRD as the team. To change one, edit the Confluence page
 | [Engineering Standards](confluence/engineering-standards.md) | [v2](https://your-site.atlassian.net/wiki/spaces/ENG/pages/1002/Engineering+Standards) | 2026-10-20 | rules | `.claude/rules/standards.md` | solution-architect, devops-engineer, aws-security-engineer |
 | [Branching Strategy](confluence/branching-strategy.md) | [v3](https://your-site.atlassian.net/wiki/spaces/ENG/pages/1003/Branching+Strategy) | 2026-09-30 | rules | `.claude/rules/branching.md` | scrum-master, devops-engineer |
 | [Glossary](confluence/glossary.md) | [v5](https://your-site.atlassian.net/wiki/spaces/ENG/pages/1004/Glossary) | 2026-11-05 | glossary | `GLOSSARY.md` | all |
-| [PRD: Team Tasks](confluence/prd-team-tasks.md) | [v6](https://your-site.atlassian.net/wiki/spaces/ENG/pages/1005/PRD:+Team+Tasks) | 2026-11-08 | prd | read directly | product-manager, ux-designer, liaison |
+| [PRD: Team Tasks](confluence/prd-team-tasks.md) | [v6](https://your-site.atlassian.net/wiki/spaces/ENG/pages/1005/PRD:+Team+Tasks) | 2026-11-08 | prd | read directly | product-manager, ui-ux-designer, liaison |
 
 Recent changes are listed in [confluence/CHANGELOG.md](confluence/CHANGELOG.md).

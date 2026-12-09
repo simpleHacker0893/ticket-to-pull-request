@@ -12,6 +12,10 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - `CONTRIBUTING.md` and the pull request template spell out the contributor license terms: the right to submit, MIT-compatible third-party code only, and notices kept.
 - `apps/api` and `apps/web` declare `"license": "MIT"`.
 
+### Security
+
+- Upgrade `vitest` 3 to 5 (#32, #34) and Next.js 15 to 16 (#37) to clear the `npm audit` findings in `vitest`, `tinypool`, `@vitest/mocker`, `postcss` and `next`. React moves to 19.3, and the generated `apps/web/AGENTS.md` is git-ignored (#33).
+
 ## [0.1.0] - 2026-12-09
 
 First public release.

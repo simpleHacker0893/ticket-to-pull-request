@@ -195,3 +195,43 @@ I did not run `npm run build` or `npm run e2e`; the coordinator runs those.
     license text and CSS, but the rule as written still applies; the maintainer should decide.
 
 CHANGES REQUESTED
+
+## Re-review (after 8e83039)
+
+`npm run check`: typecheck for api and web passes; vitest has 1 file and 11 tests, all passed.
+
+### Earlier must-fix items
+1. **Resolved.** The security gate overstatement. `SECURITY.md:30-32` now says "a security review step in
+   the agent workflow" and "not a sandbox". The bullet is retitled. It says "has no `Edit` tool and is
+   told not to change code", which matches `aws-security-engineer.md:4`. It is tied to the
+   `ship-ticket` workflow, which runs it conditionally (`ship-ticket/SKILL.md:26,43`). `SECURITY.md:49`
+   adds "It is not a CI check".
+2. **Resolved.** The claim that secrets are out of reach. The intro now says "make it harder… to read or
+   change `.env` files". `SECURITY.md:51-54` lists the real limits. The deny rules cover the `Read`
+   tool on three paths only, which matches `settings.json` deny. `Bash` is not blocked. The hook
+   covers `Edit`/`Write` only, which matches the `Edit|Write` matcher and the
+   `.env`/`.env.*`-except-`.env.example` logic in `protect-env.mjs`. Kiro has no hook, which is
+   accurate because `.kiro/` has no hooks.
+
+### New findings from the fix commit
+**Must fix**
+- `.github/workflows/pages.yml:10-11,18-24`: the `build` job now runs `actions/configure-pages@v5`
+  with only `contents: read`. configure-pages calls the Pages API (GET `/repos/{owner}/{repo}/pages`),
+  and that needs `pages: read`. Any scope left unlisted is `none`, so the first deploy on `main` will
+  most likely fail with "Resource not accessible by integration". Fix: add `permissions: { contents:
+  read, pages: read }` to the `build` job, or move `configure-pages` into `deploy`. Confirm on the
+  first run.
+
+**Note**
+- `CODE_OF_CONDUCT.md:39`: the "Private contact requested" issue publicly shows that someone wants to
+  report a conduct problem. It is acceptable under the no-email decision. The maintainer may prefer a
+  dedicated channel later.
+- `SECURITY.md:46`: one line runs past the wrap width of the surrounding text. This is cosmetic.
+- `ci.yml:6-7` `contents: read`, the `deploy` job permissions, `persist-credentials: false`, and the
+  rollback comment in `pages.yml` are all correct. ADRs 0001 and 0002 are clear and in scope.
+  0002 has a rollback section. `CLAUDE.md` and `.kiro/steering/project.md` match line for line
+  below the generated header. No leftover `sync-confluence` or `docs/confluence` references remain
+  outside the ADR.
+- The earlier should-fix and note items 10-14 still stand as PR-description and maintainer actions.
+
+CHANGES REQUESTED

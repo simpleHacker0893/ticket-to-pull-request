@@ -22,6 +22,7 @@
 - [ ] UI changes: `npm run e2e` passes and the page was checked in a real browser (or: no UI change)
 - [ ] TypeScript strict, no `any`; exported functions declare their return type; API errors return `{ "error": "message" }`
 - [ ] No `.env` files, secrets or personal data in the diff, the commits or the logs
+- [ ] I have the right to submit this under the MIT License; any third-party code keeps its license notice and is listed in `THIRD-PARTY.md` (see "License" in `CONTRIBUTING.md`)
 - [ ] A decision that is costly to reverse has an ADR in `docs/adr/` (or: none needed)
 - [ ] Docs updated (README, `docs/`, `CHANGELOG.md` under `[Unreleased]`) where behavior changed
 - [ ] Branch is `feature/KEY-123-short-name` or `fix/KEY-123-short-name`, rebased on `main`

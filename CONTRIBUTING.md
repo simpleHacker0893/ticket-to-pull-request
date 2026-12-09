@@ -72,3 +72,12 @@ not touch, which handoff file it writes and what "done" means. See
 ## License
 
 By contributing, you agree that your contributions are licensed under the [MIT License](LICENSE).
+Opening a pull request confirms that:
+
+- you wrote the contribution, or you have the right to submit it under the MIT License. Code that
+  belongs to an employer or a client needs their permission;
+- any third-party code or content you add uses a license compatible with MIT (such as MIT, BSD,
+  ISC or Apache-2.0), keeps its copyright and license notices, and is listed in
+  [THIRD-PARTY.md](THIRD-PARTY.md). Do not add code under GPL, AGPL or other copyleft or
+  non-commercial licenses, or code with no license;
+- you have not removed or changed the copyright or license notices of existing code.

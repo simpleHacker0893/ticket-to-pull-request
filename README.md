@@ -2,6 +2,11 @@
 
 From Jira ticket to reviewed pull request with a team of AI agents.
 
+[![CI](https://github.com/simpleHacker0893/ticket-to-pull-request/actions/workflows/ci.yml/badge.svg)](https://github.com/simpleHacker0893/ticket-to-pull-request/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
+**Website:** https://simplehacker0893.github.io/ticket-to-pull-request/
+
 A working starter kit for **agentic coding as a team practice**. You give it a Jira ticket; a team of
 AI role agents (product manager, architect, designer, engineers, reviewer, security) turns it into a
 reviewed pull request, with every decision written down along the way. A human approves the brief
@@ -151,7 +156,10 @@ The repo's own standards, in [`.claude/rules/`](.claude/rules/) and changed by p
 | [docs/TEAM-AGENTS.md](docs/TEAM-AGENTS.md) | Build and tune the team of agents step by step |
 | [docs/architecture/overview.md](docs/architecture/overview.md) | How the app and the agent team fit together |
 | [docs/INSTALL-KIRO.md](docs/INSTALL-KIRO.md) | Use the same skills and steering in Kiro |
-| [THIRD-PARTY.md](THIRD-PARTY.md) | Bundled skills, sources and licences |
+| [THIRD-PARTY.md](THIRD-PARTY.md) | Bundled skills, sources and licenses |
+| [CONTRIBUTING.md](CONTRIBUTING.md) | Set up, propose a change and add an agent or skill |
+| [SECURITY.md](SECURITY.md) | Report a vulnerability privately |
+| [CHANGELOG.md](CHANGELOG.md) | What changed in each release |
 
 ## What has and has not been tested
 
@@ -163,3 +171,35 @@ skill installers, and `npm run sync:skills` (fixed a Windows path bug).
 
 **Not tested**, because they need your accounts: plugin installs (Matt Pocock, Ponytail, Slack, Figma), MCP sign-in, and the agent team
 running a real Jira ticket end to end. Do a dry run with DEMO-1 before teaching from it.
+
+## Roadmap: shared agent memory on Postgres (planned)
+
+None of this is built yet. Today agents share work through files in `docs/handoffs/<KEY>/`. The plan
+is to move agent memory, run history and handoffs to Postgres: Neon by default, and any Postgres with
+pgvector works. That brings:
+
+- **pgvector recall** of past decisions, so an agent can find how a similar ticket was solved.
+- **An agent message bus** using Postgres `LISTEN`/`NOTIFY`, instead of polling files.
+- **Scoped per-agent API keys**, so each role reads and writes only what it needs.
+- **A database branch per ticket**, created at intake and discarded after merge.
+
+| Milestone | Scope |
+| --- | --- |
+| v0.2 Durable state | Memory, run history and handoffs stored in Postgres instead of files |
+| v0.3 Memory and messages | pgvector recall of past decisions and a `LISTEN`/`NOTIFY` message bus |
+| v1.0 Branch per ticket | A database branch for each ticket, with scoped keys per agent |
+
+Hosting on AWS comes later. Follow progress in the issues labelled `neon-memory`.
+
+## Contributing
+
+Contributions are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) for setup, the branch and commit
+rules, and how to add an agent or skill, then pick an issue labelled `good first issue`. Run
+`npm run check` before every push. Everyone taking part follows the
+[Code of Conduct](CODE_OF_CONDUCT.md). Report security problems privately as described in
+[SECURITY.md](SECURITY.md), not in a public issue.
+
+## License
+
+[MIT](LICENSE) © 2026 simpleHacker0893. The bundled third-party skills keep their own licenses; see
+[THIRD-PARTY.md](THIRD-PARTY.md).

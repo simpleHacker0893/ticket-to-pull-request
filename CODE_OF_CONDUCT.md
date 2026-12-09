@@ -36,7 +36,7 @@ This Code of Conduct applies within all community spaces, and also applies when 
 
 ## Enforcement
 
-Instances of abusive, harassing, or otherwise unacceptable behavior may be reported to the community leaders responsible for enforcement privately through GitHub: contact the maintainer, [@simpleHacker0893](https://github.com/simpleHacker0893), or, for sensitive reports, open a [private report](https://github.com/simpleHacker0893/ticket-to-pull-request/security/advisories/new). Please do not report incidents in a public issue. All complaints will be reviewed and investigated promptly and fairly.
+Instances of abusive, harassing, or otherwise unacceptable behavior may be reported to the community leaders responsible for enforcement privately through GitHub: open an issue titled "Private contact requested" with no details, and the maintainer, [@simpleHacker0893](https://github.com/simpleHacker0893), will set up a private channel with you. Please do not describe the incident in a public issue. All complaints will be reviewed and investigated promptly and fairly.
 
 All community leaders are obligated to respect the privacy and security of the reporter of any incident.
 

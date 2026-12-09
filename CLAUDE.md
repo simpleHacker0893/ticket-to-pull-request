@@ -1,6 +1,6 @@
-# Team Tasks (ticket-to-pull-request)
+# ticket-to-pull-request
 
-Sample monorepo for the agentic coding workshop. Keep this file short: it loads into every session.
+A team of AI agents takes a Jira ticket to a reviewed pull request; the demo app is a team task board. Keep this file short: it loads into every session.
 
 ## Layout
 - `apps/api` — Fastify 5 + TypeScript service, port 3001. Routes in `src/app.ts`, domain in `src/tasks.ts`.

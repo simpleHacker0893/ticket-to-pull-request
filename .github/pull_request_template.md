@@ -28,5 +28,5 @@
 
 ## Review
 
-- [ ] Under 200 changed lines: one reviewer. 200 or more: two reviewers.
+- [ ] Under 200 changed lines: one reviewer. 200 or more: two reviewers, one from another squad where there is one.
 - [ ] Touches authentication, authorization, IAM, secrets or personal data: security review attached (`aws-security-engineer`, PASS) (or: not applicable)

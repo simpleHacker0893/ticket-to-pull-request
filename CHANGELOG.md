@@ -35,11 +35,8 @@ First public release.
 ### Changed
 
 - Renamed the project to `ticket-to-pull-request`.
-- The short-form rules in `.claude/rules/` and `GLOSSARY.md` are now the project's own standards.
-
-### Removed
-
-- The Confluence mirror and its sync workflow.
+- The short-form rules in `.claude/rules/` and `GLOSSARY.md` are now the project's own standards,
+  replacing the Confluence mirror and its sync workflow.
 
 [Unreleased]: https://github.com/simpleHacker0893/ticket-to-pull-request/compare/v0.1.0...HEAD
 [0.1.0]: https://github.com/simpleHacker0893/ticket-to-pull-request/releases/tag/v0.1.0

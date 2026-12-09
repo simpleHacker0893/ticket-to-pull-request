@@ -27,8 +27,9 @@ This is a project maintained in spare time, so there is no guaranteed response t
 
 ## Guard rails built into the repo
 
-The agents run with the permissions of the person using them, so the repo ships controls that keep
-secrets out of their reach and put a security check in front of every pull request.
+The agents run with the permissions of the person using them. The repo ships controls that make it
+harder for an agent to read or change `.env` files, and a security review step in the agent workflow.
+They reduce mistakes; they are not a sandbox. Their limits are listed below.
 
 - **No secrets in the repo.** Secrets belong in a secrets manager (the team standard is AWS Secrets
   Manager), never in code, commits or logs. `.env` files stay local and are never committed.
@@ -38,13 +39,18 @@ secrets out of their reach and put a security check in front of every pull reque
   `PreToolUse` hook on every `Edit` and `Write`. It blocks (exit code 2) any write to a file named
   `.env` or `.env.*`, except `.env.example`, and tells the agent to ask a human instead. A rule only
   asks; the hook enforces.
-- **Security gate on pull requests.** The
-  [`aws-security-engineer`](.claude/agents/aws-security-engineer.md) agent cannot edit code. For any
-  ticket touching authentication, authorization, IAM, secrets, network exposure, personal data,
+- **Security review in the agent workflow.** The
+  [`aws-security-engineer`](.claude/agents/aws-security-engineer.md) agent has no `Edit` tool and is
+  told not to change code. When the `ship-ticket` workflow runs a ticket touching authentication, authorization, IAM, secrets, network exposure, personal data,
   encryption, logging or new dependencies, it writes a security design at design time and reviews
   `git diff main...HEAD` before the pull request for injection, missing validation, broken access
   control, secrets in code or logs, unsafe dependencies, and IAM wildcards. It ends with PASS or
   BLOCKED; a blocker stops the pull request until a human decides. It never prints a secret value,
-  only its location.
+  only its location. It is not a CI check: a pull request opened outside the agent workflow is
+  reviewed by the maintainer.
+- **Known limits.** The deny rules cover only the `Read` tool and the three files named above, so
+  other `.env.*` files and shell commands such as `cat .env` through `Bash` are not blocked. The
+  hook covers `Edit` and `Write` only, and the Kiro copy has no equivalent hook. Keep real secrets
+  out of the working folder where you can.
 - **Least privilege.** IAM policies name specific actions and resources, with no wildcard resources
   (see [`.claude/rules/standards.md`](.claude/rules/standards.md)).

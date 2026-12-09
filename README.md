@@ -189,13 +189,13 @@ pgvector works. That brings:
 | v0.3 Memory and messages | pgvector recall of past decisions and a `LISTEN`/`NOTIFY` message bus |
 | v1.0 Branch per ticket | A database branch for each ticket, with scoped keys per agent |
 
-Hosting on AWS comes later. Follow progress in the issues labelled `neon-memory`.
+Hosting on AWS comes later. Roadmap issues will be opened, labelled `neon-memory`, once the plan is approved.
 
 ## Contributing
 
 Contributions are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) for setup, the branch and commit
 rules, and how to add an agent or skill, then pick an issue labelled `good first issue`. Run
-`npm run check` before every push. Everyone taking part follows the
+`npm run check` before every commit. Everyone taking part follows the
 [Code of Conduct](CODE_OF_CONDUCT.md). Report security problems privately as described in
 [SECURITY.md](SECURITY.md), not in a public issue.
 

@@ -15,6 +15,7 @@ issue first and agree the approach.
 ## Prerequisites
 
 - Node.js 20 or later, and npm. This repo uses npm workspaces; do not introduce pnpm or yarn.
+- Python 3.10 or later with `uv` or `pipx`, used by `npm run setup` to install Graphify (see [docs/INSTALL.md](docs/INSTALL.md)).
 - Claude Code or Kiro, if you want to run the agents.
 
 ## Setup
@@ -29,7 +30,7 @@ npm run setup
 | Command | What it does |
 | --- | --- |
 | `npm run dev` | API (port 3001) and web app (port 3000) together |
-| `npm run check` | Typecheck and API tests. Run before every push. |
+| `npm run check` | Typecheck and API tests. Run before every commit. |
 | `npm run test:watch -w @starter/api` | TDD loop for the API |
 | `npm run e2e` | Playwright end-to-end tests. Run for every UI change. Needs `npx playwright install chromium` once. |
 
@@ -45,13 +46,13 @@ npm run setup
 - **Standards.** The rules in [`.claude/rules/`](.claude/rules/) apply to humans and agents alike:
   TypeScript strict with no `any`, API errors as `{ "error": "message" }`, an ADR in
   [`docs/adr/`](docs/adr/) for any decision that is costly to reverse, and no secrets in the repo.
-  Never read or edit `.env`.
+  Agents never read or edit `.env`, and nobody commits it.
 
 ## Pull requests
 
 1. Run `npm run check` (and `npm run e2e` for UI changes) and make sure both pass.
 2. Open a pull request against `main` and fill in the template.
-3. Review: under 200 changed lines needs one reviewer; 200 or more needs two.
+3. Review: under 200 changed lines needs one reviewer; 200 or more needs two, one from another squad where the team has more than one.
 4. Pull requests are squash-merged once CI is green and review is approved.
 
 ## Adding an agent

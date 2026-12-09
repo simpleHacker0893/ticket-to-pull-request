@@ -186,8 +186,8 @@ Run DEMO-1 (filter tasks by priority). What you should see:
    IAM, secrets or personal data it reviews the design and the diff, and a BLOCKED verdict stops the
    pull request until you decide.
 6. **Hand over.** A pull request with each criterion and its evidence; the Jira ticket moves to
-   "In Review". The liaison notes that PRD requirement R3 is now shipped and drafts the
-   stakeholder update for you to send.
+   "In Review". The liaison writes `docs-impact.md` (which docs
+   need an edit) and drafts the stakeholder update for you to send.
 
 Afterwards, open `docs/handoffs/DEMO-1/` with the class. Reading the six files in order is the best
 explanation of what the team did and why.

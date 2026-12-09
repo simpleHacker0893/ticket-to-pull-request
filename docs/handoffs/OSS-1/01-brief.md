@@ -17,13 +17,12 @@ MIT license, 2026, holder `simpleHacker0893`. Contact through GitHub private vul
 reporting and Issues, with no email in the repo. Workspaces keep `@starter/*`; only the root package
 is renamed. The Confluence mirror and sync workflow are removed; the Atlassian MCP connector (Jira)
 stays; `.claude/rules/` and `GLOSSARY.md` become the repo's own standards.
-`your-site.atlassian.net` is an allowed placeholder. No history rewrite, no force-push, no Neon
+Neutral placeholders such as `KEY-123` are allowed. No history rewrite, no force-push, no Neon
 branding. Delivered as one pull request against `main`, reviewed and merged by the maintainer.
 
 ## Acceptance criteria
-1. Run from the repo root, with vendored skill data and the lockfile excluded, this command returns
-   no lines except `your-site.atlassian.net` placeholders:
-   `grep -rIn -i -E "supply ?chain ?wise|scwise|\bwfp\b|wfp-[0-9]+|kenya|donor|mombasa|atlassian\.net|miro\.com/app/board|sharepoint" .`
+1. The reference audit grep from the OSS-1 pull request description, run from the repo root with
+   vendored skill data and the lockfile excluded, returns no lines.
    A review of the working tree finds no former employer, client or internal project names, internal
    Jira keys, or real people's names or emails other than the maintainer's.
 2. Every name a reader sees (README title, root `package.json` name, site title, CLAUDE.md heading)

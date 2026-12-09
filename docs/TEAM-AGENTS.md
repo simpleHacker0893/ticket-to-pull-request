@@ -23,11 +23,11 @@ as written handoffs, not hallway conversations. The agent team copies that shape
 | Frontend engineer | `frontend-engineer` | `apps/web`, `e2e` | Code + `build-frontend.md` | `verify-ui` skill, Playwright CLI |
 | DevOps engineer | `devops-engineer` | CI/CD, infrastructure code | Code + `build-devops.md` | GitHub Actions |
 | AWS security specialist | `aws-security-engineer` | Threats, IAM, data protection; can block a pull request | `security-design.md`, `security-review.md` | AWS MCP, engineering standards |
-| Liaison | `liaison` | Confluence sync, docs drift, stakeholder drafts | `docs-impact.md`, `stakeholder-update.md` | Confluence, Slack, `sync-confluence` skill |
+| Liaison | `liaison` | Docs drift, stakeholder drafts | `docs-impact.md`, `stakeholder-update.md` | Team wiki, Slack |
 | (added) Reviewer | `code-reviewer` | Independent review | `06-review.md` | git diff |
 
 Three notes on this mapping. "Dev" in the brief was read as the DevOps engineer; rename the file if
-you meant something else. The liaison was defined as the bridge between the repo, Confluence and
+you meant something else. The liaison was defined as the bridge between the repo, the team wiki and
 stakeholders; reshape its prompt if your liaison's remit is different. The reviewer is an addition: nobody on a human team reviews their own
 pull request, and the same holds for agents.
 
@@ -103,7 +103,7 @@ The full skill text is placed in that agent's context at launch. Use this for th
 procedures a role follows every time, and leave the rest to load on demand.
 
 In this repo: `backend-engineer` and `senior-engineer` preload `api-endpoint`, `frontend-engineer` preloads `verify-ui`,
-both architects preload `diagrams`, `liaison` preloads `sync-confluence`, and `scrum-master` preloads
+both architects preload `diagrams`, and `scrum-master` preloads
 `ship-ticket`.
 
 ## Step 4 — Connect each role to its real-world tool
@@ -116,7 +116,7 @@ both architects preload `diagrams`, `liaison` preloads `sync-confluence`, and `s
 | both architects, data-engineer | Mermaid | Nothing to install: it is text in markdown |
 | any role, for loose sketches | Excalidraw | Optional MCP server; see [INSTALL](INSTALL.md) |
 | aws-solutions-architect | AWS | AWS MCP Server with **read-only** credentials |
-| liaison, product-manager | Confluence | Same Atlassian server as Jira; see [CONFLUENCE](CONFLUENCE.md) |
+| liaison, product-manager | Team wiki (for example Confluence) | Same Atlassian server as Jira, to read a linked page |
 | aws-security-engineer | AWS | Same read-only AWS MCP setup as the solutions architect |
 | scrum-master, liaison | Slack | `slack@claude-plugins-official` |
 

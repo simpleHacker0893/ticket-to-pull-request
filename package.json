@@ -18,13 +18,10 @@
     "check": "npm run typecheck && npm run test",
     "setup": "node scripts/setup.mjs",
     "graph": "graphify update .",
-    "sync:skills": "node scripts/sync-skills.mjs",
-    "sync:confluence": "node scripts/sync-confluence.mjs"
+    "sync:skills": "node scripts/sync-skills.mjs"
   },
   "devDependencies": {
     "@playwright/test": "^1.50.0",
-    "concurrently": "^9.1.0",
-    "turndown": "^7.2.5",
-    "turndown-plugin-gfm": "^1.0.2"
+    "concurrently": "^9.1.0"
   }
 }

@@ -50,10 +50,10 @@ ensure("gh", "gh", null, "Optional: GitHub CLI for opening pull requests. https:
 
 // 2. Tools the kit installs.
 ensure("playwright-cli", "playwright-cli", "npm install -g @playwright/cli@latest", "See docs/INSTALL.md step 4.");
-ensure("graphify", "graphify", pyInstaller, "See docs/INSTALL.md step 8.");
+ensure("graphify", "graphify", pyInstaller, "See docs/INSTALL.md step 7.");
 
 // 3. Skills that ship in the repo.
-for (const skill of ["ship-ticket", "sync-confluence", "api-endpoint", "verify-ui", "diagrams", "graphify", "playwright-cli", "ui-ux-pro-max"]) {
+for (const skill of ["ship-ticket", "api-endpoint", "verify-ui", "diagrams", "graphify", "playwright-cli", "ui-ux-pro-max"]) {
   const found = existsSync(join(root, ".claude", "skills", skill, "SKILL.md"));
   report(found ? "ok" : "missing", `skill ${skill}`, found ? "" : `.claude/skills/${skill}/SKILL.md not found`);
 }

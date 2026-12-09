@@ -19,8 +19,6 @@ swapping the in-memory version for a database is a data-engineer ticket, not a r
 ```mermaid
 flowchart TD
   H([Human: managing director]) -->|"gives ticket key"| SM["scrum-master<br/>main session, orchestrates"]
-  SM -.->|"0: mirror stale?"| LI[liaison]
-  LI -.->|"syncs Confluence"| SM
   SM -->|"1: brief"| PM[product-manager]
   PM -->|"01-brief.md"| G1{Human approves?}
   G1 -->|yes| D["2: design, in parallel"]
@@ -49,4 +47,7 @@ not need them. Every arrow between agents is a file in `docs/handoffs/<KEY>/`.
 
 ## How does team knowledge reach the agents?
 
-See [CONFLUENCE.md](../CONFLUENCE.md) for the diagram and the sync process.
+They live in the repo and change by pull request, like code. The short forms in `.claude/rules/`
+load into every session (or by path), the terms are in `GLOSSARY.md`, and decisions that are costly
+to reverse are ADRs in `docs/adr/`. After each ticket the liaison lists proposed doc edits in
+`docs/handoffs/<KEY>/docs-impact.md`.

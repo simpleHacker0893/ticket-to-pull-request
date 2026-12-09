@@ -17,7 +17,7 @@ pull requests.
 | Playwright CLI | A real browser for agents | `npm run setup` installs it; its skill ships in the repo |
 | UI UX Pro Max | Design systems for frontend work | Ships in the repo; needs Python 3 |
 | Impeccable | Design critique and polish | You install it in step 5 |
-| Jira, Confluence, Miro, Slack, Figma | Your work systems | Sign in at step 6 |
+| Jira, Miro, Slack, Figma | Your work systems | Sign in at step 6 |
 | Graphify | A queryable map of the codebase | `npm run setup` installs it; its skill and hooks ship in the repo |
 
 ## 1. Clone, set up, trust the repo
@@ -129,7 +129,7 @@ then `/impeccable critique`. Our tokens in `apps/web/app/globals.css` still win 
 
 | System | Command | Then |
 | --- | --- | --- |
-| Jira and Confluence (Atlassian) | Already in `.mcp.json`. Manual: `claude mcp add --transport http atlassian https://mcp.atlassian.com/v2/mcp` | `/mcp` → sign in |
+| Jira (Atlassian) | Already in `.mcp.json`. Manual: `claude mcp add --transport http atlassian https://mcp.atlassian.com/v2/mcp` | `/mcp` → sign in |
 | Miro | Already in `.mcp.json`. Manual: `claude mcp add --transport http miro https://mcp.miro.com` | `/mcp` → sign in; give board URLs in prompts |
 | Slack | `claude plugin install slack@claude-plugins-official` | `/mcp` → sign in |
 | Figma | `claude plugin install figma@claude-plugins-official` | `/mcp` → sign in; give frame URLs in prompts |
@@ -163,21 +163,7 @@ path in https://github.com/excalidraw/excalidraw-mcp, then
 `claude mcp add --transport http excalidraw <endpoint>`. Mermaid needs no install and is the default
 here (see the `diagrams` skill).
 
-## 7. Confluence: standards, glossary and PRD
-
-The Atlassian server from step 6 already reaches Confluence, so `/sync-confluence` works once you
-are signed in. To use the faster script, or to run it in CI, create an Atlassian API token and set:
-
-```bash
-export CONFLUENCE_BASE_URL=https://your-site.atlassian.net/wiki
-export CONFLUENCE_EMAIL=you@company.com
-export CONFLUENCE_API_TOKEN=...          # never commit this
-npm run sync:confluence
-```
-
-Setup and the full flow: [CONFLUENCE](CONFLUENCE.md).
-
-## 8. Graphify: a map of the codebase
+## 7. Graphify: a map of the codebase
 
 Graphify builds a knowledge graph of the repo so agents query the graph instead of grepping and
 re-reading files. The skill, its hooks and its `CLAUDE.md` section already ship in this repo; each
@@ -205,7 +191,7 @@ Good to know:
 
 Source: https://github.com/Graphify-Labs/graphify
 
-## 9. Verify
+## 8. Verify
 
 Inside Claude Code, in this repo:
 
@@ -213,10 +199,9 @@ Inside Claude Code, in this repo:
 - [ ] `/plugin` lists mattpocock-skills, ponytail, slack and figma as enabled
 - [ ] `/mcp` shows atlassian, miro, slack and figma as connected (once each)
 - [ ] `/agents` lists the thirteen team agents
-- [ ] Typing `/` shows `ship-ticket`, `sync-confluence`, `ui-ux-pro-max`, `graphify` and `playwright-cli`
+- [ ] Typing `/` shows `ship-ticket`, `ui-ux-pro-max`, `graphify` and `playwright-cli`
 - [ ] `/ponytail-help` answers
 - [ ] `graphify query "how is a task created"` returns nodes from `apps/api/src/tasks.ts`
-- [ ] `npm run sync:confluence -- --status` reports every page as fresh
 - [ ] "What is the status of <a real ticket key>?" returns the Jira ticket
 - [ ] Asking Claude to edit `.env` is blocked by the hook
 - [ ] `/context` shows how much each piece costs; nothing surprising

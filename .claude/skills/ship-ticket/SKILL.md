@@ -12,8 +12,6 @@ Subagents do not see each other's conversations. The only shared memory is the f
 
 ## Phase 0 — Intake (you)
 - Read the ticket: use the Jira (Atlassian) tools if connected, otherwise `docs/tickets/<KEY>.md`.
-- Run `npm run sync:confluence -- --status`. If anything is stale or never synced, ask `liaison`
-  to sync before any design work, so every role works from current standards and PRD.
 - Create branch `feature/<KEY>-short-name` and the folder `docs/handoffs/<KEY>/`.
 
 ## Phase 1 — Why and what (`product-manager`)
@@ -49,8 +47,8 @@ Each writes a short `build-<role>.md`: what changed, how it was tested, anything
 ## Phase 5 — Hand over
 - Open a pull request whose body lists each acceptance criterion with its evidence.
 - Comment the PR link on the ticket and move it to "In Review" if Jira is connected.
-- `liaison` → `docs-impact.md` (what Confluence now needs) and `stakeholder-update.md` (a draft).
-- Post to Slack or edit Confluence **only if the human asks**.
+- `liaison` → `docs-impact.md` (what the docs or wiki now need) and `stakeholder-update.md` (a draft).
+- Post to Slack or edit a wiki page **only if the human asks**.
 
 ## Rules for the coordinator
 - Skip roles the ticket does not need. A copy change does not need an AWS review.

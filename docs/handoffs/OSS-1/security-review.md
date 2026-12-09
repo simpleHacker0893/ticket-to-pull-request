@@ -14,7 +14,7 @@ for this ticket, and this change adds no AWS resources or IAM.
 | Secrets in the committed tree | `betterleaks dir` on a `git archive HEAD` export | No leaks |
 | Secrets in the working directory | `betterleaks dir .` | 36 hits, all in git-ignored build output (`apps/web/.next/`, `graphify-out/cache/`). None are tracked, and they look like build hashes. No action needed. |
 | Config files | Manual read of `.env.example`, `.mcp.json`, `.kiro/settings/mcp.json`, `.claude/settings.json` | No credentials. MCP entries are public vendor endpoints with OAuth and no tokens. `.env.example` holds only `API_PORT`. |
-| Tenant identifiers in history | `git log --all -p` grep for `*.atlassian.net`, Slack, Figma and Miro board URLs | Only the placeholder `your-site.atlassian.net` |
+| Tenant identifiers in history | `git log --all -p` grep for Atlassian site hosts, Slack, Figma and Miro board URLs | Only the generic placeholder site name |
 | Repo secrets left over from the removed Confluence workflow | `gh api .../actions/secrets` (names only) | None remain |
 | Emails in the tree | `git grep` on HEAD | None |
 | Names in the tree | `git grep` for copyright, author and @-mentions | Only the maintainer, plus third-party attribution (see N4) |

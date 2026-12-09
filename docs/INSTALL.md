@@ -23,7 +23,7 @@ pull requests.
 ## 1. Clone, set up, trust the repo
 
 ```bash
-git clone <this repo> && cd agentic-starter
+git clone https://github.com/simpleHacker0893/ticket-to-pull-request.git && cd ticket-to-pull-request
 npm install
 npm run setup      # installs Playwright CLI and Graphify, builds the code graph, reports what is missing
 claude             # accept "trust this folder", then accept the team plugins

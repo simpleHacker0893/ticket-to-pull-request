@@ -1,4 +1,4 @@
-# Team Tasks (agentic-starter)
+# Team Tasks (ticket-to-pull-request)
 
 Sample monorepo for the agentic coding workshop. Keep this file short: it loads into every session.
 

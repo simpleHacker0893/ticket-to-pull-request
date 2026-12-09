@@ -1,4 +1,6 @@
-# agentic-starter: from Jira ticket to pull request
+# ticket-to-pull-request
+
+From Jira ticket to reviewed pull request with a team of AI agents.
 
 A working starter kit for **agentic coding as a team practice**. You give it a Jira ticket; a team of
 AI role agents (product manager, architect, designer, engineers, reviewer, security) turns it into a

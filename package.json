@@ -1,8 +1,17 @@
 {
-  "name": "agentic-starter",
+  "name": "ticket-to-pull-request",
   "private": true,
   "version": "0.1.0",
   "description": "Sample Next.js + Fastify repo wired for agentic coding with Claude Code and Kiro",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/simpleHacker0893/ticket-to-pull-request.git"
+  },
+  "homepage": "https://simplehacker0893.github.io/ticket-to-pull-request/",
+  "bugs": {
+    "url": "https://github.com/simpleHacker0893/ticket-to-pull-request/issues"
+  },
   "workspaces": [
     "apps/*"
   ],

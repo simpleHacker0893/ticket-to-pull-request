@@ -175,8 +175,8 @@ running a real Jira ticket end to end. Do a dry run with DEMO-1 before teaching 
 ## Roadmap: shared agent memory on Postgres (planned)
 
 None of this is built yet. Today agents share work through files in `docs/handoffs/<KEY>/`. The plan
-is to move agent memory, run history and handoffs to Postgres: Neon by default, and any Postgres with
-pgvector works. That brings:
+is to move agent memory, run history and handoffs to Postgres. Files stay the zero-setup default, and
+any Postgres with pgvector works. That brings:
 
 - **pgvector recall** of past decisions, so an agent can find how a similar ticket was solved.
 - **An agent message bus** using Postgres `LISTEN`/`NOTIFY`, instead of polling files.
@@ -189,7 +189,28 @@ pgvector works. That brings:
 | v0.3 Memory and messages | pgvector recall of past decisions and a `LISTEN`/`NOTIFY` message bus |
 | v1.0 Branch per ticket | A database branch for each ticket, with scoped keys per agent |
 
-Hosting on AWS comes later. Roadmap issues will be opened, labelled `neon-memory`, once the plan is approved.
+The plan, the decisions behind it and every issue are in [docs/ROADMAP.md](docs/ROADMAP.md). Issues
+labelled `neon-memory` track the Postgres work. Hosting on AWS comes later.
+
+### Self-hosting: we recommend Neon
+
+When you self-host the Postgres backend, we recommend [Neon](https://neon.com), serverless Postgres,
+for three reasons that match how this kit works:
+
+- **Branching.** Neon makes a copy-on-write branch of a database in seconds. That is exactly what
+  "a database branch per ticket" needs: each run proves its migrations on its own copy of the app's
+  database, and the branch is deleted when the pull request closes. The planned
+  [Neon branch provider (#26)](https://github.com/simpleHacker0893/ticket-to-pull-request/issues/26)
+  will do this for you.
+- **pgvector.** Neon supports the `pgvector` extension that agent memory recall uses.
+- **Scale to zero.** Agent runs are bursty, and a Neon database that is idle between runs suspends
+  instead of running all day.
+
+Neon has a free plan, which is enough to try the kit. Nothing ties you to it: the
+`postgres-template` provider works on any Postgres, and files remain the default.
+
+This is our own recommendation. We have applied to the Neon Open Source Program; Neon does not
+sponsor or endorse this project.
 
 ## Contributing
 

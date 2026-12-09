@@ -1,8 +1,8 @@
 # Roadmap
 
 Where `ticket-to-pull-request` is going, and why. Agreed with the maintainer on 2026-12-09 (OSS-2).
-Every item has an issue draft in [`roadmap/issues/`](roadmap/issues/); the **Issue** column links the
-GitHub issue once it is filed. Terms follow [`GLOSSARY.md`](../GLOSSARY.md).
+Every item has an issue draft in [`roadmap/issues/`](roadmap/issues/), and the **Issue** column links
+the GitHub issue. Progress is tracked in the pinned [Roadmap issue (#28)](https://github.com/simpleHacker0893/ticket-to-pull-request/issues/28). Terms follow [`GLOSSARY.md`](../GLOSSARY.md).
 
 Neon work is **planned**: the project has applied to the Neon Open Source Program, and nothing here
 implies a partnership. Any Postgres with pgvector works.
@@ -36,17 +36,17 @@ minutes, with no accounts.
 
 | # | Item | Category | Size | Status | Issue |
 | --- | --- | --- | --- | --- | --- |
-| 01 | [Run script and hook tests in npm run check](roadmap/issues/01-tool-tests-in-check.md) | dx | S | Planned | |
-| 02 | [Generate AGENTS.md from CLAUDE.md and the rules](roadmap/issues/02-generate-agents-md.md) | agents | S | Planned | |
-| 03 | [Add .nvmrc, npm run doctor and a dev container](roadmap/issues/03-nvmrc-and-doctor.md) | dx | S | Planned | |
-| 04 | [Block agents from reading or editing any .env file](roadmap/issues/04-env-hook-read-and-fail-closed.md) | security | S | Planned | |
-| 05 | [Block shell commands that touch .env files](roadmap/issues/05-block-shell-env.md) | security | S | Planned | |
-| 06 | [Add a secret scan and pinned actions to CI](roadmap/issues/06-ci-secret-scan-and-pinning.md) | security | S | Planned | |
-| 07 | [Make the TaskStore interface async](roadmap/issues/07-async-taskstore.md) | dx | S | Planned | |
-| 08 | [Write the DEMO-2 practice ticket: store tasks in Postgres](roadmap/issues/08-demo-2-ticket.md) | docs | S | Planned | |
-| 09 | [Read tickets from GitHub Issues in ship-ticket](roadmap/issues/09-github-issues-ticket-source.md) | integrations | M | Planned | |
-| 10 | [Automate release notes and issue triage labels](roadmap/issues/10-release-and-triage.md) | community | S | Planned | |
-| 11 | [Publish a real DEMO-1 run as a worked example](roadmap/issues/11-sample-run.md) | docs | M | Planned | |
+| 01 | [Run script and hook tests in npm run check](roadmap/issues/01-tool-tests-in-check.md) | dx | S | Planned | [#3](https://github.com/simpleHacker0893/ticket-to-pull-request/issues/3) |
+| 02 | [Generate AGENTS.md from CLAUDE.md and the rules](roadmap/issues/02-generate-agents-md.md) | agents | S | Planned | [#4](https://github.com/simpleHacker0893/ticket-to-pull-request/issues/4) |
+| 03 | [Add .nvmrc, npm run doctor and a dev container](roadmap/issues/03-nvmrc-and-doctor.md) | dx | S | Planned | [#5](https://github.com/simpleHacker0893/ticket-to-pull-request/issues/5) |
+| 04 | [Block agents from reading or editing any .env file](roadmap/issues/04-env-hook-read-and-fail-closed.md) | security | S | Planned | [#6](https://github.com/simpleHacker0893/ticket-to-pull-request/issues/6) |
+| 05 | [Block shell commands that touch .env files](roadmap/issues/05-block-shell-env.md) | security | S | Planned | [#7](https://github.com/simpleHacker0893/ticket-to-pull-request/issues/7) |
+| 06 | [Add a secret scan and pinned actions to CI](roadmap/issues/06-ci-secret-scan-and-pinning.md) | security | S | Planned | [#8](https://github.com/simpleHacker0893/ticket-to-pull-request/issues/8) |
+| 07 | [Make the TaskStore interface async](roadmap/issues/07-async-taskstore.md) | dx | S | Planned | [#9](https://github.com/simpleHacker0893/ticket-to-pull-request/issues/9) |
+| 08 | [Write the DEMO-2 practice ticket: store tasks in Postgres](roadmap/issues/08-demo-2-ticket.md) | docs | S | Planned | [#10](https://github.com/simpleHacker0893/ticket-to-pull-request/issues/10) |
+| 09 | [Read tickets from GitHub Issues in ship-ticket](roadmap/issues/09-github-issues-ticket-source.md) | integrations | M | Planned | [#11](https://github.com/simpleHacker0893/ticket-to-pull-request/issues/11) |
+| 10 | [Automate release notes and issue triage labels](roadmap/issues/10-release-and-triage.md) | community | S | Planned | [#12](https://github.com/simpleHacker0893/ticket-to-pull-request/issues/12) |
+| 11 | [Publish a real DEMO-1 run as a worked example](roadmap/issues/11-sample-run.md) | docs | M | Planned | [#13](https://github.com/simpleHacker0893/ticket-to-pull-request/issues/13) |
 
 ### v0.2 Durable state
 
@@ -56,12 +56,12 @@ pgvector), while files stay the zero-setup default. One core library owns the sc
 
 | # | Item | Category | Size | Status | Issue |
 | --- | --- | --- | --- | --- | --- |
-| 12 | [Scaffold packages/memory with a SQL migration runner](roadmap/issues/12-memory-package-and-migrations.md) | memory | M | Planned | |
-| 13 | [Store runs, handoffs and run events in Postgres](roadmap/issues/13-runs-handoffs-events-tables.md) | memory | M | Planned | |
-| 14 | [Add a HandoffStore interface with files and Postgres backends](roadmap/issues/14-handoff-store-interface.md) | memory | M | Planned | |
-| 15 | [Add the ttp CLI with audit, import and export](roadmap/issues/15-ttp-cli.md) | dx | M | Planned | |
-| 16 | [Add the memory MCP server with run and handoff tools](roadmap/issues/16-memory-mcp.md) | memory | M | Planned | |
-| 17 | [Use the memory tools in ship-ticket and document them](roadmap/issues/17-ship-ticket-uses-memory.md) | agents | M | Planned | |
+| 12 | [Scaffold packages/memory with a SQL migration runner](roadmap/issues/12-memory-package-and-migrations.md) | memory | M | Planned | [#14](https://github.com/simpleHacker0893/ticket-to-pull-request/issues/14) |
+| 13 | [Store runs, handoffs and run events in Postgres](roadmap/issues/13-runs-handoffs-events-tables.md) | memory | M | Planned | [#15](https://github.com/simpleHacker0893/ticket-to-pull-request/issues/15) |
+| 14 | [Add a HandoffStore interface with files and Postgres backends](roadmap/issues/14-handoff-store-interface.md) | memory | M | Planned | [#16](https://github.com/simpleHacker0893/ticket-to-pull-request/issues/16) |
+| 15 | [Add the ttp CLI with audit, import and export](roadmap/issues/15-ttp-cli.md) | dx | M | Planned | [#17](https://github.com/simpleHacker0893/ticket-to-pull-request/issues/17) |
+| 16 | [Add the memory MCP server with run and handoff tools](roadmap/issues/16-memory-mcp.md) | memory | M | Planned | [#18](https://github.com/simpleHacker0893/ticket-to-pull-request/issues/18) |
+| 17 | [Use the memory tools in ship-ticket and document them](roadmap/issues/17-ship-ticket-uses-memory.md) | agents | M | Planned | [#19](https://github.com/simpleHacker0893/ticket-to-pull-request/issues/19) |
 
 ### v0.3 Memory and messages
 
@@ -71,11 +71,11 @@ can enforce.
 
 | # | Item | Category | Size | Status | Issue |
 | --- | --- | --- | --- | --- | --- |
-| 18 | [Store memories with pgvector and a local embedder](roadmap/issues/18-memories-pgvector.md) | memory | M | Planned | |
-| 19 | [Index handoffs and add recall and remember tools](roadmap/issues/19-recall-and-remember.md) | memory | M | Planned | |
-| 20 | [Add an agent message bus over LISTEN/NOTIFY](roadmap/issues/20-message-bus.md) | messaging | M | Planned | |
-| 21 | [Scope agents with per-run keys and human-only gates](roadmap/issues/21-agent-keys-and-gates.md) | security | M | Planned | |
-| 22 | [Post the security verdict as a pull request status](roadmap/issues/22-security-review-status.md) | security | S | Planned | |
+| 18 | [Store memories with pgvector and a local embedder](roadmap/issues/18-memories-pgvector.md) | memory | M | Planned | [#20](https://github.com/simpleHacker0893/ticket-to-pull-request/issues/20) |
+| 19 | [Index handoffs and add recall and remember tools](roadmap/issues/19-recall-and-remember.md) | memory | M | Planned | [#21](https://github.com/simpleHacker0893/ticket-to-pull-request/issues/21) |
+| 20 | [Add an agent message bus over LISTEN/NOTIFY](roadmap/issues/20-message-bus.md) | messaging | M | Planned | [#22](https://github.com/simpleHacker0893/ticket-to-pull-request/issues/22) |
+| 21 | [Scope agents with per-run keys and human-only gates](roadmap/issues/21-agent-keys-and-gates.md) | security | M | Planned | [#23](https://github.com/simpleHacker0893/ticket-to-pull-request/issues/23) |
+| 22 | [Post the security verdict as a pull request status](roadmap/issues/22-security-review-status.md) | security | S | Planned | [#24](https://github.com/simpleHacker0893/ticket-to-pull-request/issues/24) |
 
 ### v1.0 Branch per ticket
 
@@ -84,9 +84,9 @@ branched: it stays shared so recall works across tickets.
 
 | # | Item | Category | Size | Status | Issue |
 | --- | --- | --- | --- | --- | --- |
-| 23 | [Add BranchProvider with none and postgres-template](roadmap/issues/23-branch-provider.md) | branching | M | Planned | |
-| 24 | [Add the Neon branch provider](roadmap/issues/24-neon-provider.md) | branching | M | Planned | |
-| 25 | [Clean up ticket branches and replay migrations after merge](roadmap/issues/25-branch-lifecycle.md) | branching | M | Planned | |
+| 23 | [Add BranchProvider with none and postgres-template](roadmap/issues/23-branch-provider.md) | branching | M | Planned | [#25](https://github.com/simpleHacker0893/ticket-to-pull-request/issues/25) |
+| 24 | [Add the Neon branch provider](roadmap/issues/24-neon-provider.md) | branching | M | Planned | [#26](https://github.com/simpleHacker0893/ticket-to-pull-request/issues/26) |
+| 25 | [Clean up ticket branches and replay migrations after merge](roadmap/issues/25-branch-lifecycle.md) | branching | M | Planned | [#27](https://github.com/simpleHacker0893/ticket-to-pull-request/issues/27) |
 
 ### Later (direction only, no dates, no issues)
 

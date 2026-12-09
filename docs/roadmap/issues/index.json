@@ -1,0 +1,366 @@
+[
+  {
+    "n": 1,
+    "slug": "tool-tests-in-check",
+    "title": "Run script and hook tests in npm run check",
+    "labels": [
+      "area/dx",
+      "size/S",
+      "type/chore",
+      "good first issue"
+    ],
+    "milestone": "v0.1.x Now",
+    "deps": []
+  },
+  {
+    "n": 2,
+    "slug": "generate-agents-md",
+    "title": "Generate AGENTS.md from CLAUDE.md and the rules",
+    "labels": [
+      "area/agents",
+      "size/S",
+      "type/feature",
+      "good first issue"
+    ],
+    "milestone": "v0.1.x Now",
+    "deps": [
+      1
+    ]
+  },
+  {
+    "n": 3,
+    "slug": "nvmrc-and-doctor",
+    "title": "Add .nvmrc, npm run doctor and a dev container",
+    "labels": [
+      "area/dx",
+      "size/S",
+      "type/chore",
+      "good first issue"
+    ],
+    "milestone": "v0.1.x Now",
+    "deps": [
+      1
+    ]
+  },
+  {
+    "n": 4,
+    "slug": "env-hook-read-and-fail-closed",
+    "title": "Block agents from reading or editing any .env file",
+    "labels": [
+      "area/security",
+      "size/S",
+      "type/feature",
+      "good first issue"
+    ],
+    "milestone": "v0.1.x Now",
+    "deps": [
+      1
+    ]
+  },
+  {
+    "n": 5,
+    "slug": "block-shell-env",
+    "title": "Block shell commands that touch .env files",
+    "labels": [
+      "area/security",
+      "size/S",
+      "type/feature",
+      "help wanted"
+    ],
+    "milestone": "v0.1.x Now",
+    "deps": [
+      4
+    ]
+  },
+  {
+    "n": 6,
+    "slug": "ci-secret-scan-and-pinning",
+    "title": "Add a secret scan and pinned actions to CI",
+    "labels": [
+      "area/security",
+      "size/S",
+      "type/chore",
+      "good first issue"
+    ],
+    "milestone": "v0.1.x Now",
+    "deps": []
+  },
+  {
+    "n": 7,
+    "slug": "async-taskstore",
+    "title": "Make the TaskStore interface async",
+    "labels": [
+      "area/dx",
+      "size/S",
+      "type/chore",
+      "good first issue"
+    ],
+    "milestone": "v0.1.x Now",
+    "deps": []
+  },
+  {
+    "n": 8,
+    "slug": "demo-2-ticket",
+    "title": "Write the DEMO-2 practice ticket: store tasks in Postgres",
+    "labels": [
+      "area/docs",
+      "size/S",
+      "type/docs",
+      "good first issue"
+    ],
+    "milestone": "v0.1.x Now",
+    "deps": [
+      7
+    ]
+  },
+  {
+    "n": 9,
+    "slug": "github-issues-ticket-source",
+    "title": "Read tickets from GitHub Issues in ship-ticket",
+    "labels": [
+      "area/integrations",
+      "size/M",
+      "type/feature"
+    ],
+    "milestone": "v0.1.x Now",
+    "deps": []
+  },
+  {
+    "n": 10,
+    "slug": "release-and-triage",
+    "title": "Automate release notes and issue triage labels",
+    "labels": [
+      "area/community",
+      "size/S",
+      "type/chore",
+      "good first issue"
+    ],
+    "milestone": "v0.1.x Now",
+    "deps": [
+      1
+    ]
+  },
+  {
+    "n": 11,
+    "slug": "sample-run",
+    "title": "Publish a real DEMO-1 run as a worked example",
+    "labels": [
+      "area/docs",
+      "size/M",
+      "type/docs"
+    ],
+    "milestone": "v0.1.x Now",
+    "deps": []
+  },
+  {
+    "n": 12,
+    "slug": "memory-package-and-migrations",
+    "title": "Scaffold packages/memory with a SQL migration runner",
+    "labels": [
+      "area/memory",
+      "size/M",
+      "type/chore",
+      "neon-memory"
+    ],
+    "milestone": "v0.2 Durable state",
+    "deps": []
+  },
+  {
+    "n": 13,
+    "slug": "runs-handoffs-events-tables",
+    "title": "Store runs, handoffs and run events in Postgres",
+    "labels": [
+      "area/memory",
+      "size/M",
+      "type/feature",
+      "neon-memory"
+    ],
+    "milestone": "v0.2 Durable state",
+    "deps": [
+      12
+    ]
+  },
+  {
+    "n": 14,
+    "slug": "handoff-store-interface",
+    "title": "Add a HandoffStore interface with files and Postgres backends",
+    "labels": [
+      "area/memory",
+      "size/M",
+      "type/feature",
+      "neon-memory"
+    ],
+    "milestone": "v0.2 Durable state",
+    "deps": [
+      13
+    ]
+  },
+  {
+    "n": 15,
+    "slug": "ttp-cli",
+    "title": "Add the ttp CLI with audit, import and export",
+    "labels": [
+      "area/dx",
+      "size/M",
+      "type/feature",
+      "neon-memory"
+    ],
+    "milestone": "v0.2 Durable state",
+    "deps": [
+      14
+    ]
+  },
+  {
+    "n": 16,
+    "slug": "memory-mcp",
+    "title": "Add the memory MCP server with run and handoff tools",
+    "labels": [
+      "area/memory",
+      "size/M",
+      "type/feature",
+      "neon-memory"
+    ],
+    "milestone": "v0.2 Durable state",
+    "deps": [
+      14
+    ]
+  },
+  {
+    "n": 17,
+    "slug": "ship-ticket-uses-memory",
+    "title": "Use the memory tools in ship-ticket and document them",
+    "labels": [
+      "area/agents",
+      "size/M",
+      "type/feature",
+      "neon-memory"
+    ],
+    "milestone": "v0.2 Durable state",
+    "deps": [
+      15,
+      16
+    ]
+  },
+  {
+    "n": 18,
+    "slug": "memories-pgvector",
+    "title": "Store memories with pgvector and a local embedder",
+    "labels": [
+      "area/memory",
+      "size/M",
+      "type/feature",
+      "neon-memory"
+    ],
+    "milestone": "v0.3 Memory and messages",
+    "deps": [
+      13
+    ]
+  },
+  {
+    "n": 19,
+    "slug": "recall-and-remember",
+    "title": "Index handoffs and add recall and remember tools",
+    "labels": [
+      "area/memory",
+      "size/M",
+      "type/feature",
+      "neon-memory"
+    ],
+    "milestone": "v0.3 Memory and messages",
+    "deps": [
+      16,
+      18
+    ]
+  },
+  {
+    "n": 20,
+    "slug": "message-bus",
+    "title": "Add an agent message bus over LISTEN/NOTIFY",
+    "labels": [
+      "area/messaging",
+      "size/M",
+      "type/feature",
+      "neon-memory"
+    ],
+    "milestone": "v0.3 Memory and messages",
+    "deps": [
+      16
+    ]
+  },
+  {
+    "n": 21,
+    "slug": "agent-keys-and-gates",
+    "title": "Scope agents with per-run keys and human-only gates",
+    "labels": [
+      "area/security",
+      "size/M",
+      "type/feature",
+      "neon-memory"
+    ],
+    "milestone": "v0.3 Memory and messages",
+    "deps": [
+      15,
+      16
+    ]
+  },
+  {
+    "n": 22,
+    "slug": "security-review-status",
+    "title": "Post the security verdict as a pull request status",
+    "labels": [
+      "area/security",
+      "size/S",
+      "type/feature",
+      "neon-memory"
+    ],
+    "milestone": "v0.3 Memory and messages",
+    "deps": [
+      15
+    ]
+  },
+  {
+    "n": 23,
+    "slug": "branch-provider",
+    "title": "Add BranchProvider with none and postgres-template",
+    "labels": [
+      "area/branching",
+      "size/M",
+      "type/feature",
+      "neon-memory"
+    ],
+    "milestone": "v1.0 Branch per ticket",
+    "deps": [
+      15
+    ]
+  },
+  {
+    "n": 24,
+    "slug": "neon-provider",
+    "title": "Add the Neon branch provider",
+    "labels": [
+      "area/branching",
+      "size/M",
+      "type/feature",
+      "neon-memory"
+    ],
+    "milestone": "v1.0 Branch per ticket",
+    "deps": [
+      23
+    ]
+  },
+  {
+    "n": 25,
+    "slug": "branch-lifecycle",
+    "title": "Clean up ticket branches and replay migrations after merge",
+    "labels": [
+      "area/branching",
+      "size/M",
+      "type/feature",
+      "neon-memory"
+    ],
+    "milestone": "v1.0 Branch per ticket",
+    "deps": [
+      23
+    ]
+  }
+]

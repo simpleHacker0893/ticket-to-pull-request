@@ -7,6 +7,11 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Changed
+
+- `CONTRIBUTING.md` and the pull request template spell out the contributor license terms: the right to submit, MIT-compatible third-party code only, and notices kept.
+- `apps/api` and `apps/web` declare `"license": "MIT"`.
+
 ## [0.1.0] - 2026-12-09
 
 First public release.

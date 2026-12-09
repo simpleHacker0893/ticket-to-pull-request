@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ticket-to-pull-request: from Jira ticket to reviewed pull request with a team of AI agents</title>
+  <meta name="description" content="ticket-to-pull-request is an open-source starter kit where a team of AI role agents in Claude Code takes a Jira ticket through brief, design, build and review to a pull request, writing every decision down.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="./" aria-label="ticket-to-pull-request, home">
+        <svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="7" fill="#0b5cad"/><path d="M8 10h8M8 16h12M8 22h6" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/><path d="M20 19l4 3-4 3" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        ticket-to-pull-request
+      </a>
+      <nav class="site-nav" aria-label="Sections">
+        <ul>
+          <li><a href="#how-it-works">How it works</a></li>
+          <li><a href="#agents">Agents</a></li>
+          <li><a href="#quick-start">Quick start</a></li>
+          <li><a href="#roadmap">Roadmap</a></li>
+          <li><a href="#links">Links</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="hero" id="overview" aria-labelledby="overview-title">
+      <div class="wrap">
+        <h1 id="overview-title">ticket-to-pull-request</h1>
+        <p class="lede">From Jira ticket to reviewed pull request with a team of AI agents.</p>
+        <div class="prose">
+          <p>A starter kit for agentic coding as a team practice. You give it a Jira ticket; a team of AI
+            role agents in Claude Code (also usable in Kiro) takes it through brief, design, build and
+            review to a pull request. Every decision is written to <code>docs/handoffs/&lt;KEY&gt;/</code>,
+            so you can read what was decided and why. A human approves the brief and merges the result.</p>
+          <p class="muted">The demo app is deliberately small: a team task board built with Next.js and
+            Fastify. The point is the workflow around it: the rules, roles and guard rails that make
+            AI-written code something a team can review and repeat.</p>
+        </div>
+        <ul class="actions">
+          <li><a class="button primary" href="#quick-start">Quick start</a></li>
+          <li><a class="button secondary" href="https://github.com/simpleHacker0893/ticket-to-pull-request">View on GitHub</a></li>
+        </ul>
+        <ul class="points">
+          <li><strong>You stay in control</strong> The workflow stops for your approval after the brief, and only a human merges.</li>
+          <li><strong>Decisions in files</strong> Agents share a folder, not a conversation. It reads like the ticket's comment thread.</li>
+          <li><strong>Test first</strong> Engineers write the failing test first; <code>npm run check</code> must pass before review.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="how-it-works" aria-labelledby="how-title">
+      <div class="wrap">
+        <h2 id="how-title">How a ticket becomes a pull request</h2>
+        <p class="prose">Every arrow is a file in <code>docs/handoffs/&lt;KEY&gt;/</code>
+          (<code>01-brief.md</code>, <code>02-design.md</code>, … <code>06-review.md</code>). Open the
+          folder after a run to see what was decided and why.</p>
+
+        <div class="flow">
+          <figure>
+            <svg viewBox="0 0 400 840" role="img" aria-labelledby="flow-svg-title flow-svg-desc" focusable="false">
+              <title id="flow-svg-title">Workflow from Jira ticket to pull request</title>
+              <desc id="flow-svg-desc">A vertical flow chart. A Jira ticket goes to intake, then a brief by the product manager. You approve the brief; if not, it goes back to the brief. Then design, build test-first, and verify. If verify finds something that must be fixed, it goes back to build. Then a pull request, then the liaison. The same steps are listed in text next to the chart.</desc>
+              <defs>
+                <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                  <path class="arrowhead" d="M0 0L10 5L0 10z"/>
+                </marker>
+              </defs>
+
+              <!-- forward edges -->
+              <path class="edge" d="M200 48V78" marker-end="url(#arrow)"/>
+              <path class="edge" d="M200 136V166" marker-end="url(#arrow)"/>
+              <path class="edge" d="M200 224V254" marker-end="url(#arrow)"/>
+              <path class="edge" d="M200 344V374" marker-end="url(#arrow)"/>
+              <path class="edge" d="M200 448V478" marker-end="url(#arrow)"/>
+              <path class="edge" d="M200 552V582" marker-end="url(#arrow)"/>
+              <path class="edge" d="M200 656V686" marker-end="url(#arrow)"/>
+              <path class="edge" d="M200 744V774" marker-end="url(#arrow)"/>
+              <text class="e-label" x="208" y="364">yes</text>
+
+              <!-- back edges -->
+              <path class="edge back" d="M90 300H30V196H58" marker-end="url(#arrow)"/>
+              <text class="e-label" transform="translate(22 248) rotate(-90)" text-anchor="middle">no, correct it</text>
+              <path class="edge back" d="M340 620H370V516H342" marker-end="url(#arrow)"/>
+              <text class="e-label" transform="translate(380 568) rotate(90)" text-anchor="middle">must fix</text>
+
+              <!-- nodes -->
+              <rect class="node end" x="120" y="8" width="160" height="40" rx="20"/>
+              <text class="n-title" x="200" y="33" text-anchor="middle">Jira ticket</text>
+
+              <rect class="node" x="60" y="80" width="280" height="56" rx="8"/>
+              <text class="n-title" x="200" y="103" text-anchor="middle">0 · Intake</text>
+              <text class="n-sub" x="200" y="123" text-anchor="middle">branch + handoff folder</text>
+
+              <rect class="node" x="60" y="168" width="280" height="56" rx="8"/>
+              <text class="n-title" x="200" y="191" text-anchor="middle">1 · Brief</text>
+              <text class="n-sub code" x="200" y="211" text-anchor="middle">product-manager</text>
+
+              <path class="node gate" d="M200 256L310 300L200 344L90 300Z"/>
+              <text class="n-title" x="200" y="297" text-anchor="middle">You approve</text>
+              <text class="n-title" x="200" y="315" text-anchor="middle">the brief?</text>
+
+              <rect class="node" x="60" y="376" width="280" height="72" rx="8"/>
+              <text class="n-title" x="200" y="399" text-anchor="middle">2 · Design</text>
+              <text class="n-sub" x="200" y="419" text-anchor="middle">architect · UI/UX</text>
+              <text class="n-sub" x="200" y="437" text-anchor="middle">+ AWS · data · security if needed</text>
+
+              <rect class="node" x="60" y="480" width="280" height="72" rx="8"/>
+              <text class="n-title" x="200" y="503" text-anchor="middle">3 · Build</text>
+              <text class="n-sub" x="200" y="523" text-anchor="middle">senior · backend · frontend</text>
+              <text class="n-sub" x="200" y="541" text-anchor="middle">test first</text>
+
+              <rect class="node" x="60" y="584" width="280" height="72" rx="8"/>
+              <text class="n-title" x="200" y="607" text-anchor="middle">4 · Verify</text>
+              <text class="n-sub" x="200" y="627" text-anchor="middle">npm run check · code-reviewer</text>
+              <text class="n-sub" x="200" y="645" text-anchor="middle">security review if needed</text>
+
+              <rect class="node end" x="60" y="688" width="280" height="56" rx="28"/>
+              <text class="n-title" x="200" y="711" text-anchor="middle">5 · Pull request</text>
+              <text class="n-sub" x="200" y="731" text-anchor="middle">+ Jira → In Review</text>
+
+              <rect class="node" x="60" y="776" width="280" height="56" rx="8"/>
+              <text class="n-title" x="200" y="799" text-anchor="middle">liaison</text>
+              <text class="n-sub" x="200" y="819" text-anchor="middle">docs impact + stakeholder draft</text>
+            </svg>
+            <figcaption>Dashed arrows are loops back to an earlier step.</figcaption>
+          </figure>
+
+          <div>
+            <h3>The steps in words</h3>
+            <ol class="steps" start="0">
+              <li><strong>Intake.</strong> A Jira ticket gets a branch and a handoff folder.</li>
+              <li><strong>Brief.</strong> The <code>product-manager</code> agent writes <code>01-brief.md</code> with testable acceptance criteria.</li>
+              <li><strong>You approve the brief.</strong> If it is wrong, correct it here and the brief is redone: it is the cheapest point to change direction.</li>
+              <li><strong>Design.</strong> The architect and UI/UX designer write the design; AWS, data and security agents join when the ticket needs them.</li>
+              <li><strong>Build.</strong> Senior, backend and frontend engineers build it, test first.</li>
+              <li><strong>Verify.</strong> <code>npm run check</code>, the <code>code-reviewer</code>, and a security review if needed. Anything that must be fixed goes back to build.</li>
+              <li><strong>Pull request.</strong> The pull request is opened and the Jira ticket moves to In Review.</li>
+              <li><strong>Liaison.</strong> The <code>liaison</code> checks for docs impact and drafts a stakeholder update.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="agents" aria-labelledby="agents-title">
+      <div class="wrap">
+        <h2 id="agents-title">The team of agents</h2>
+        <p class="prose">One orchestrator and twelve role agents in <code>.claude/agents/</code>, each a
+          short markdown file with its own prompt and tool limits. You are the managing director: you
+          approve the brief and anything touching production, money or security.</p>
+
+        <div class="table-scroll" role="region" aria-labelledby="agents-caption" tabindex="0">
+          <table>
+            <caption id="agents-caption">Role agents, what each produces, and when it runs</caption>
+            <thead>
+              <tr>
+                <th scope="col">Role</th>
+                <th scope="col">Agent</th>
+                <th scope="col">Produces</th>
+                <th scope="col">Runs</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Scrum master</th><td><code>scrum-master</code></td><td>Sequence and status; cannot edit files</td><td>Always (orchestrator)</td></tr>
+              <tr><th scope="row">Product manager</th><td><code>product-manager</code></td><td><code>01-brief.md</code> with testable acceptance criteria</td><td>Always</td></tr>
+              <tr><th scope="row">Solution architect</th><td><code>solution-architect</code></td><td><code>02-design.md</code>, API contract, ADR if hard to reverse</td><td>Always</td></tr>
+              <tr><th scope="row">UI/UX designer</th><td><code>ui-ux-designer</code></td><td><code>03-ux.md</code>: states, copy, accessibility</td><td>UI changes</td></tr>
+              <tr><th scope="row">AWS solutions architect</th><td><code>aws-solutions-architect</code></td><td><code>04-infra.md</code></td><td>Infra, IAM, cost changes</td></tr>
+              <tr><th scope="row">Data engineer</th><td><code>data-engineer</code></td><td><code>05-data.md</code></td><td>Stored data or schema changes</td></tr>
+              <tr><th scope="row">Senior engineer</th><td><code>senior-engineer</code></td><td><code>build-plan.md</code>, <code>build-integration.md</code></td><td>Multi-part builds</td></tr>
+              <tr><th scope="row">Backend engineer</th><td><code>backend-engineer</code></td><td>Code in <code>apps/api</code>, test first</td><td>API changes</td></tr>
+              <tr><th scope="row">Frontend engineer</th><td><code>frontend-engineer</code></td><td>Code in <code>apps/web</code>, checked in a browser</td><td>UI changes</td></tr>
+              <tr><th scope="row">DevOps engineer</th><td><code>devops-engineer</code></td><td>CI/CD and infrastructure code</td><td>When <code>04-infra.md</code> asks</td></tr>
+              <tr><th scope="row">Security engineer</th><td><code>aws-security-engineer</code></td><td><code>security-design.md</code>, <code>security-review.md</code>; can block</td><td>Auth, IAM, secrets, personal data</td></tr>
+              <tr><th scope="row">Code reviewer</th><td><code>code-reviewer</code></td><td><code>06-review.md</code></td><td>Always, before the PR</td></tr>
+              <tr><th scope="row">Liaison</th><td><code>liaison</code></td><td><code>docs-impact.md</code>, <code>stakeholder-update.md</code></td><td>Stale docs, and after the PR</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="prose muted">The orchestrator skips roles a ticket does not need. The product manager and
+          designer cannot run commands; the scrum master cannot edit files.</p>
+      </div>
+    </section>
+
+    <section id="quick-start" aria-labelledby="quick-title">
+      <div class="wrap">
+        <h2 id="quick-title">Quick start</h2>
+        <p class="prose">You need Node.js, npm and Claude Code.</p>
+<pre tabindex="0" aria-label="Install commands"><code>git clone https://github.com/simpleHacker0893/ticket-to-pull-request.git
+cd ticket-to-pull-request
+npm install
+npm run setup   <span class="comment"># installs the agent tooling, reports what is missing</span>
+claude          <span class="comment"># trust the folder, accept the plugins</span>
+npm run check   <span class="comment"># typecheck + API tests</span></code></pre>
+        <p class="prose">Then ship the practice ticket with the team of agents:</p>
+<pre tabindex="0" aria-label="Run the practice ticket"><code>claude --agent scrum-master
+<span class="comment"># then type:</span>
+Ship DEMO-1</code></pre>
+        <p class="prose muted">Without Jira connected, the agents read the practice ticket from
+          <code>docs/tickets/DEMO-1.md</code> in the repo instead.</p>
+      </div>
+    </section>
+
+    <section id="roadmap" aria-labelledby="roadmap-title">
+      <div class="wrap">
+        <h2 id="roadmap-title">Roadmap <span class="badge">Planned</span></h2>
+        <div class="prose">
+          <p><strong>Shared agent memory on Postgres.</strong> Today agents share work through files in
+            <code>docs/handoffs/</code>. The plan is to move agent memory, run history and handoffs to
+            Postgres (Neon by default; any Postgres with pgvector works), adding:</p>
+          <ul>
+            <li>pgvector recall of past decisions,</li>
+            <li>an agent message bus using <code>LISTEN</code>/<code>NOTIFY</code>,</li>
+            <li>scoped per-agent API keys,</li>
+            <li>a database branch per ticket.</li>
+          </ul>
+        </div>
+        <ol class="milestones" aria-label="Planned milestones">
+          <li>
+            <h3><span class="version">v0.2</span> Durable state</h3>
+            <p class="muted">Memory, run history and handoffs stored in Postgres instead of files.</p>
+          </li>
+          <li>
+            <h3><span class="version">v0.3</span> Memory and messages</h3>
+            <p class="muted">Recall of past decisions with pgvector and a message bus between agents.</p>
+          </li>
+          <li>
+            <h3><span class="version">v1.0</span> Branch per ticket</h3>
+            <p class="muted">A database branch for each ticket, with scoped keys per agent.</p>
+          </li>
+        </ol>
+        <p class="prose muted">AWS hosting comes later. None of this is built yet; plans may change.</p>
+      </div>
+    </section>
+
+    <section id="links" aria-labelledby="links-title">
+      <div class="wrap">
+        <h2 id="links-title">Links</h2>
+        <ul class="link-list">
+          <li><a href="https://github.com/simpleHacker0893/ticket-to-pull-request">Repository <span>Source, README and docs on GitHub</span></a></li>
+          <li><a href="https://github.com/simpleHacker0893/ticket-to-pull-request/blob/main/CONTRIBUTING.md">Contributing <span>How to propose a change</span></a></li>
+          <li><a href="https://github.com/simpleHacker0893/ticket-to-pull-request/issues">Issues <span>Report a bug or ask a question</span></a></li>
+          <li><a href="https://github.com/simpleHacker0893/ticket-to-pull-request/blob/main/LICENSE">License <span>MIT</span></a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>ticket-to-pull-request is open source under the
+        <a href="https://github.com/simpleHacker0893/ticket-to-pull-request/blob/main/LICENSE">MIT License</a>.
+        <a href="#main">Back to top</a></p>
+    </div>
+  </footer>
+</body>
+</html>

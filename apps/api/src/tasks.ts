@@ -16,16 +16,16 @@ export interface NewTask {
 }
 
 export interface TaskStore {
-  list(): Task[];
-  add(input: NewTask): Task;
-  toggle(id: string): Task | undefined;
+  list(): Promise<Task[]>;
+  add(input: NewTask): Promise<Task>;
+  toggle(id: string): Promise<Task | undefined>;
 }
 
 export function createTaskStore(seed: NewTask[] = []): TaskStore {
   const tasks: Task[] = [];
   let nextId = 1;
 
-  const add = (input: NewTask): Task => {
+  const addTask = (input: NewTask): Task => {
     const task: Task = {
       id: String(nextId++),
       title: input.title.trim(),
@@ -37,12 +37,12 @@ export function createTaskStore(seed: NewTask[] = []): TaskStore {
     return task;
   };
 
-  seed.forEach(add);
+  seed.forEach(addTask);
 
   return {
-    list: () => [...tasks],
-    add,
-    toggle: (id) => {
+    list: async () => [...tasks],
+    add: async (input) => addTask(input),
+    toggle: async (id) => {
       const task = tasks.find((t) => t.id === id);
       if (task) task.done = !task.done;
       return task;

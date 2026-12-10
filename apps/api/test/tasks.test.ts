@@ -6,6 +6,16 @@ function appWith(seed: Parameters<typeof createTaskStore>[0] = []) {
   return buildApp({ store: createTaskStore(seed) });
 }
 
+describe("createTaskStore", () => {
+  it("returns promises from every method", async () => {
+    const store = createTaskStore([{ title: "seeded" }]);
+
+    await expect(store.list()).resolves.toHaveLength(1);
+    await expect(store.add({ title: "added" })).resolves.toMatchObject({ title: "added" });
+    await expect(store.toggle("1")).resolves.toMatchObject({ done: true });
+  });
+});
+
 describe("GET /health", () => {
   it("reports ok", async () => {
     const res = await appWith().inject({ method: "GET", url: "/health" });

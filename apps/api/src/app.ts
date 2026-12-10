@@ -34,7 +34,7 @@ export function buildApp(options: AppOptions = {}): FastifyInstance {
   app.get(
     "/tasks",
     { schema: { response: { 200: { type: "array", items: taskSchema } } } },
-    async () => store.list(),
+    async () => await store.list(),
   );
 
   app.post<{ Body: NewTask }>(
@@ -53,14 +53,14 @@ export function buildApp(options: AppOptions = {}): FastifyInstance {
         response: { 201: taskSchema },
       },
     },
-    async (request, reply) => reply.code(201).send(store.add(request.body)),
+    async (request, reply) => reply.code(201).send(await store.add(request.body)),
   );
 
   app.patch<{ Params: { id: string } }>(
     "/tasks/:id/toggle",
     { schema: { response: { 200: taskSchema, 404: errorSchema } } },
     async (request, reply) => {
-      const task = store.toggle(request.params.id);
+      const task = await store.toggle(request.params.id);
       if (!task) return reply.code(404).send({ error: "Task not found" });
       return task;
     },

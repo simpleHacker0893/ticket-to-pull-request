@@ -1,5 +1,18 @@
 import { expect, test } from "@playwright/test";
 
+test.describe.serial("server readiness", () => {
+  test("API server health check responds", async ({ request }) => {
+    const response = await request.get("http://localhost:3001/health");
+    expect(response.status()).toBe(200);
+    expect(response.ok()).toBe(true);
+  });
+
+  test("web server responds", async ({ request }) => {
+    const response = await request.get("http://localhost:3000");
+    expect(response.status()).toBe(200);
+  });
+});
+
 test("a new task appears in the list with its priority", async ({ page }) => {
   const title = `Write release notes ${Date.now()}`;
   await page.goto("/");

@@ -62,8 +62,12 @@ claude             # trust the folder, accept the team plugins, then /mcp to sig
 npm run check      # typecheck + API tests: run before every commit
 ```
 
+
 Then try the practice ticket: `claude --agent scrum-master` and type `Ship DEMO-1`. Without Jira
 connected, agents read [docs/tickets/DEMO-1.md](docs/tickets/DEMO-1.md) instead.
+
+The second practice ticket is [DEMO-2: Store tasks in Postgres](docs/tickets/DEMO-2.md).
+
 
 Full install (plugins, MCP servers, AWS, Kiro): [docs/INSTALL.md](docs/INSTALL.md), about 30 minutes.
 

@@ -1,7 +1,10 @@
 # Workflow: from ticket to pull request
 
+
 Two ways to ship the practice ticket, [DEMO-1](tickets/DEMO-1.md). Do the solo path first: it
 teaches the loop. Then run the same ticket with the team to see what delegation adds.
+
+The second practice ticket is [DEMO-2: Store tasks in Postgres](tickets/DEMO-2.md).
 
 ## Path A — Solo, with the workflow skills
 
